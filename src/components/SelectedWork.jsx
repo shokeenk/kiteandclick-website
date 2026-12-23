@@ -1,4 +1,4 @@
-import { gfs, mba, sfa } from '../screenshots.js'
+import { screenshot } from '../screenshots.js'
 import ArrowIcon from './ui/ArrowIcon.jsx'
 import Container from './ui/Container.jsx'
 import Reveal from './ui/Reveal.jsx'
@@ -10,21 +10,21 @@ const cases = [
     meta: 'Education · mbasafar.com',
     text: 'A full course platform for an MBA coaching brand, with online payments and student dashboards.',
     href: 'https://mbasafar.com',
-    image: mba,
+    image: screenshot('mba'),
   },
   {
     name: 'Global FUT Services',
     meta: 'E-commerce · globalfutservices.com',
     text: 'An online store for a gaming creator, taking UPI, PayPal and crypto, with a live order dashboard.',
     href: 'https://globalfutservices.com',
-    image: gfs,
+    image: screenshot('gfs'),
   },
   {
     name: 'Static Football Academy',
     meta: 'Sports · staticfootballacademy.in',
     text: 'Free-trial booking and a management system across 3 grounds. Scores 100 on Google Lighthouse.',
     href: 'https://www.staticfootballacademy.in',
-    image: sfa,
+    image: screenshot('sfa'),
   },
 ]
 

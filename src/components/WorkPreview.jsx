@@ -1,10 +1,10 @@
-import { gfs, mba } from '../screenshots.js'
+import { screenshot } from '../screenshots.js'
 import Container from './ui/Container.jsx'
 import Reveal from './ui/Reveal.jsx'
 
 const previews = [
-  { name: 'MBA Safar', kind: 'Course platform', image: mba, card: 'bg-navy', tag: 'text-navy-soft' },
-  { name: 'Global FUT Services', kind: 'Online store', image: gfs, card: 'bg-charcoal', tag: 'text-ondark-soft' },
+  { name: 'MBA Safar', kind: 'Course platform', image: screenshot('mba'), card: 'bg-navy', tag: 'text-navy-soft' },
+  { name: 'Global FUT Services', kind: 'Online store', image: screenshot('gfs'), card: 'bg-charcoal', tag: 'text-ondark-soft' },
 ]
 
 // The width each screenshot is shown at, so the browser can pick a file.
