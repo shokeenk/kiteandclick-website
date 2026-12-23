@@ -1,10 +1,11 @@
 import mark from '../assets/kc-mark.png'
+import { WHATSAPP_URL } from '../config.js'
 import Container from './ui/Container.jsx'
 
 const social = [
   { href: 'https://www.instagram.com/kiteandclick/', label: 'Instagram' },
   { href: 'https://www.linkedin.com/company/kiteandclick/', label: 'LinkedIn' },
-  { href: 'https://wa.me/917011467765', label: 'WhatsApp' },
+  { href: WHATSAPP_URL, label: 'WhatsApp' },
 ]
 
 export default function Footer() {

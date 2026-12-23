@@ -12,3 +12,5 @@ npm run preview  # serve the production build
 - Design tokens: `tailwind.config.js`
 - Fonts: self-hosted with @fontsource, imported in `src/main.jsx`
 - Images: `src/assets/`
+- WhatsApp number: `src/config.js`
+- Lead emails (optional): see `.env.example`

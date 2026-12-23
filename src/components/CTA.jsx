@@ -1,3 +1,4 @@
+import { WHATSAPP_DISPLAY, WHATSAPP_URL } from '../config.js'
 import ArrowIcon from './ui/ArrowIcon.jsx'
 import Container from './ui/Container.jsx'
 import Reveal from './ui/Reveal.jsx'
@@ -13,7 +14,7 @@ export default function CTA() {
             </h2>
             <div className="flex flex-col gap-6 md:items-start md:gap-3.5">
               <a
-                href="https://wa.me/917011467765"
+                href={WHATSAPP_URL}
                 className="flex items-center justify-between gap-3 rounded-full bg-white py-[15px] pr-4 pl-6 text-[16px] font-semibold text-ink hover:text-ink md:gap-3.5 md:py-[18px] md:pr-5 md:pl-7 md:text-[17px]"
               >
                 Chat on WhatsApp
@@ -22,7 +23,7 @@ export default function CTA() {
                 </span>
               </a>
               <p className="text-[14px] text-ondark-soft md:text-[15px]">
-                +91 70114 67765 · Reply within a few hours
+                {`${WHATSAPP_DISPLAY} · Reply within a few hours`}
               </p>
             </div>
           </div>

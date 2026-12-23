@@ -18,6 +18,7 @@ export default {
           strong: '#CFCFCA',
         },
         accent: '#2F6C29',
+        error: '#B3261E', // form errors
         lead: '#3E3E3B', // hero paragraph, footer links
         navy: {
           DEFAULT: '#0D1B3E', // MBA Safar card
