@@ -1,0 +1,36 @@
+import mba from '../assets/mba.jpg'
+import gfs from '../assets/gfs.jpg'
+import Container from './ui/Container.jsx'
+import Reveal from './ui/Reveal.jsx'
+
+const previews = [
+  { name: 'MBA Safar', kind: 'Course platform', image: mba, card: 'bg-navy', tag: 'text-navy-soft' },
+  { name: 'Global FUT Services', kind: 'Online store', image: gfs, card: 'bg-charcoal', tag: 'text-ondark-soft' },
+]
+
+export default function WorkPreview() {
+  return (
+    <section aria-label="Recent work preview">
+      <Reveal>
+        <Container className="grid gap-3.5 pb-16 md:grid-cols-[repeat(auto-fit,minmax(320px,1fr))] md:gap-5 md:pb-[120px]">
+          {previews.map(({ name, kind, image, card, tag }) => (
+            <figure
+              key={name}
+              className={`flex flex-col gap-3.5 overflow-hidden rounded-[22px] px-[18px] pt-[18px] md:gap-[22px] md:rounded-[28px] md:px-7 md:pt-7 ${card}`}
+            >
+              <figcaption className="flex items-center justify-between text-[13px] font-medium text-white md:text-[14px]">
+                <span>{name}</span>
+                <span className={tag}>{kind}</span>
+              </figcaption>
+              <img
+                src={image}
+                alt={`${name} homepage`}
+                className="aspect-16/10 w-full rounded-t-[10px] object-cover object-top md:rounded-t-[14px] md:shadow-[0_-10px_40px_rgba(0,0,0,0.35)]"
+              />
+            </figure>
+          ))}
+        </Container>
+      </Reveal>
+    </section>
+  )
+}

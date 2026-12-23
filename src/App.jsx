@@ -1,14 +1,29 @@
-import mark from './assets/kc-mark.png'
+import Header from './components/Header.jsx'
+import Hero from './components/Hero.jsx'
+import WorkPreview from './components/WorkPreview.jsx'
+import Statement from './components/Statement.jsx'
+import SelectedWork from './components/SelectedWork.jsx'
+import Services from './components/Services.jsx'
+import Process from './components/Process.jsx'
+import FAQ from './components/FAQ.jsx'
+import CTA from './components/CTA.jsx'
+import Footer from './components/Footer.jsx'
 
-// Starter screen. The homepage is built on the feat/homepage branch.
 export default function App() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-6 px-8 text-center">
-      <img src={mark} alt="" className="h-16 w-14 object-contain" />
-      <h1 className="text-5xl font-light tracking-tight">
-        kite &amp; <span className="text-accent">click</span>
-      </h1>
-      <p className="text-body">Homepage coming soon.</p>
-    </main>
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <WorkPreview />
+        <Statement />
+        <SelectedWork />
+        <Services />
+        <Process />
+        <FAQ />
+        <CTA />
+      </main>
+      <Footer />
+    </>
   )
 }

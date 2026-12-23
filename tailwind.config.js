@@ -18,6 +18,17 @@ export default {
           strong: '#CFCFCA',
         },
         accent: '#2F6C29',
+        lead: '#3E3E3B', // hero paragraph, footer links
+        navy: {
+          DEFAULT: '#0D1B3E', // MBA Safar card
+          soft: '#A9B6D6',
+        },
+        charcoal: '#1A1A19', // Global FUT Services card
+        ondark: {
+          DEFAULT: '#C9C9C4', // text on black
+          soft: '#B5B5B0',
+          muted: '#A3A39E',
+        },
       },
       fontFamily: {
         heading: ['"Inter Tight"', 'sans-serif'],
