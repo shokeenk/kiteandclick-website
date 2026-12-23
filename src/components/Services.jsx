@@ -1,7 +1,7 @@
-import mark from '../assets/kc-mark.png'
 import Container from './ui/Container.jsx'
 import Copy from './ui/Copy.jsx'
 import Eyebrow from './ui/Eyebrow.jsx'
+import LogoMark from './ui/LogoMark.jsx'
 import Reveal from './ui/Reveal.jsx'
 
 const services = [
@@ -83,7 +83,7 @@ function DemoBadge() {
         </text>
       </svg>
       <div className="absolute inset-[58px] flex items-center justify-center rounded-full bg-white md:inset-[70px]">
-        <img src={mark} alt="" className="h-[52px] w-[46px] object-contain md:h-[63px] md:w-14" />
+        <LogoMark lazy className="h-[52px] w-[46px] md:h-[63px] md:w-14" />
       </div>
     </div>
   )

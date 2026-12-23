@@ -1,7 +1,7 @@
 // Returns the 10-digit number, or null if it isn't a valid Indian mobile.
-// Accepts +91 or 0 in front, and spaces, dots, dashes or brackets anywhere.
+// Accepts +91, 91 or 0 in front, and spaces, dots, dashes or brackets anywhere.
 export function parseIndianMobile(input) {
-  const match = input.replace(/[\s().-]/g, '').match(/^(?:\+91|0)?([6-9]\d{9})$/)
+  const match = input.replace(/[\s().-]/g, '').match(/^(?:\+?91|0)?([6-9]\d{9})$/)
   return match ? match[1] : null
 }
 

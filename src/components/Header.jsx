@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import mark from '../assets/kc-mark.png'
 import ArrowIcon from './ui/ArrowIcon.jsx'
 import Container from './ui/Container.jsx'
+import LogoMark from './ui/LogoMark.jsx'
 
 const links = [
   { href: '#work', label: 'Work' },
@@ -27,7 +27,7 @@ export default function Header() {
           href="#top"
           className="flex items-center gap-2 font-heading text-[20px] font-medium tracking-[-0.03em] md:gap-2.5 md:text-[24px]"
         >
-          <img src={mark} alt="" className="h-[27px] w-6 object-contain md:h-[34px] md:w-[30px]" />
+          <LogoMark className="h-[27px] w-6 md:h-[34px] md:w-[30px]" />
           kite &amp; click
         </a>
 

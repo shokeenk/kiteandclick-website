@@ -1,5 +1,4 @@
-import mba from '../assets/mba.jpg'
-import gfs from '../assets/gfs.jpg'
+import { gfs, mba } from '../screenshots.js'
 import Container from './ui/Container.jsx'
 import Reveal from './ui/Reveal.jsx'
 
@@ -8,12 +7,15 @@ const previews = [
   { name: 'Global FUT Services', kind: 'Online store', image: gfs, card: 'bg-charcoal', tag: 'text-ondark-soft' },
 ]
 
+// The width each screenshot is shown at, so the browser can pick a file.
+const sizes = '(min-width: 1344px) 574px, (min-width: 768px) calc(50vw - 98px), calc(100vw - 76px)'
+
 export default function WorkPreview() {
   return (
     <section aria-label="Recent work preview">
       <Reveal>
         <Container className="grid gap-3.5 pb-16 md:grid-cols-[repeat(auto-fit,minmax(320px,1fr))] md:gap-5 md:pb-[120px]">
-          {previews.map(({ name, kind, image, card, tag }) => (
+          {previews.map(({ name, kind, image, card, tag }, index) => (
             <figure
               key={name}
               className={`flex flex-col gap-3.5 overflow-hidden rounded-[22px] px-[18px] pt-[18px] md:gap-[22px] md:rounded-[28px] md:px-7 md:pt-7 ${card}`}
@@ -23,8 +25,10 @@ export default function WorkPreview() {
                 <span className={tag}>{kind}</span>
               </figcaption>
               <img
-                src={image}
+                {...image}
+                sizes={sizes}
                 alt={`${name} homepage`}
+                loading={index === 0 ? undefined : 'lazy'}
                 className="aspect-16/10 w-full rounded-t-[10px] object-cover object-top md:rounded-t-[14px] md:shadow-[0_-10px_40px_rgba(0,0,0,0.35)]"
               />
             </figure>

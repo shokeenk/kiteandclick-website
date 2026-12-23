@@ -48,6 +48,7 @@ export default function DemoForm() {
   const border = error
     ? 'border-error'
     : 'border-line has-[input:focus-visible]:border-accent'
+  // The ring goes around the visible field: the label on phones, the pill above.
 
   // From 768px the form itself is the pill, and messages hang below it so
   // the hero doesn't move when they appear.
@@ -56,10 +57,10 @@ export default function DemoForm() {
       id="demo"
       noValidate
       onSubmit={handleSubmit}
-      className={`relative flex scroll-mt-[30vh] flex-col gap-2.5 md:flex-[0_1_552px] md:flex-row md:items-center md:gap-2 md:rounded-full md:border md:bg-white md:py-1.5 md:pr-1.5 md:pl-6 ${border}`}
+      className={`relative flex scroll-mt-[30vh] flex-col gap-2.5 md:flex-[0_1_552px] md:flex-row md:items-center md:gap-2 md:rounded-full md:border md:bg-white md:py-1.5 md:pr-1.5 md:pl-6 md:has-[input:focus-visible]:outline-2 md:has-[input:focus-visible]:outline-offset-3 md:has-[input:focus-visible]:outline-accent ${border}`}
     >
       <label
-        className={`flex min-w-0 flex-col gap-1 text-[11px] font-semibold tracking-[0.08em] text-muted-light uppercase max-md:rounded-[20px] max-md:border max-md:bg-white max-md:px-5 max-md:py-3 md:flex-auto md:gap-0.5 ${border}`}
+        className={`flex min-w-0 flex-col gap-1 text-[11px] font-semibold tracking-[0.08em] text-muted-light uppercase max-md:rounded-[20px] max-md:border max-md:bg-white max-md:px-5 max-md:py-3 max-md:has-[input:focus-visible]:outline-2 max-md:has-[input:focus-visible]:outline-offset-3 max-md:has-[input:focus-visible]:outline-accent md:flex-auto md:gap-0.5 ${border}`}
       >
         Your WhatsApp number
         <input

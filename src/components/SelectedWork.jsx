@@ -1,6 +1,4 @@
-import mba from '../assets/mba.jpg'
-import gfs from '../assets/gfs.jpg'
-import sfa from '../assets/sfa.jpg'
+import { gfs, mba, sfa } from '../screenshots.js'
 import ArrowIcon from './ui/ArrowIcon.jsx'
 import Container from './ui/Container.jsx'
 import Reveal from './ui/Reveal.jsx'
@@ -30,6 +28,10 @@ const cases = [
   },
 ]
 
+// The width each screenshot is shown at, so the browser can pick a file.
+const sizes =
+  '(min-width: 1344px) 367px, (min-width: 1132px) calc(33.3vw - 81px), (min-width: 768px) calc(50vw - 88px), calc(100vw - 68px)'
+
 export default function SelectedWork() {
   return (
     <section id="work" className="border-y border-line bg-white">
@@ -57,7 +59,8 @@ function CaseCard({ name, meta, text, href, image }) {
     <article className="group relative flex flex-col gap-3.5 md:gap-[22px]">
       <div className="rounded-[20px] bg-canvas p-3.5 md:rounded-[24px] md:p-[22px]">
         <img
-          src={image}
+          {...image}
+          sizes={sizes}
           alt={`${name} website`}
           loading="lazy"
           className="aspect-16/10 w-full rounded-[10px] object-cover object-top shadow-[0_12px_28px_rgba(17,17,16,0.16)] md:rounded-[12px] md:shadow-[0_18px_40px_rgba(17,17,16,0.16)]"

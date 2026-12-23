@@ -15,7 +15,7 @@ export default function CTA() {
             <div className="flex flex-col gap-6 md:items-start md:gap-3.5">
               <a
                 href={WHATSAPP_URL}
-                className="flex items-center justify-between gap-3 rounded-full bg-white py-[15px] pr-4 pl-6 text-[16px] font-semibold text-ink hover:text-ink md:gap-3.5 md:py-[18px] md:pr-5 md:pl-7 md:text-[17px]"
+                className="flex items-center justify-between gap-3 rounded-full bg-white py-[15px] pr-4 pl-6 text-[16px] font-semibold text-ink hover:text-ink focus-visible:outline-white md:gap-3.5 md:py-[18px] md:pr-5 md:pl-7 md:text-[17px]"
               >
                 Chat on WhatsApp
                 <span className="inline-flex size-[30px] items-center justify-center rounded-full bg-accent text-white md:size-8">
