@@ -2,6 +2,13 @@
 @config '../tailwind.config.js';
 
 @layer base {
+  html {
+    /* The design relies on the font's own line height unless one is set. */
+    line-height: normal;
+    /* Keeps anchor targets clear of the sticky header. */
+    scroll-padding-top: 72px;
+  }
+
   body {
     @apply bg-canvas font-sans text-ink;
   }
@@ -10,5 +17,53 @@
   h2,
   h3 {
     @apply font-heading;
+  }
+
+  a:hover {
+    @apply text-accent;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme('colors.accent');
+    outline-offset: 3px;
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+/* All motion lives here, so none of it runs under reduced motion. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .badge-spin {
+    animation: badge-spin 22s linear infinite;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.6s ease-out,
+      transform 0.6s ease-out;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes badge-spin {
+  to {
+    transform: rotate(360deg);
   }
 }
