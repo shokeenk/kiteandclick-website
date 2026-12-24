@@ -1,3 +1,4 @@
+import ArrowIcon from './ui/ArrowIcon.jsx'
 import Container from './ui/Container.jsx'
 import Copy from './ui/Copy.jsx'
 import Eyebrow from './ui/Eyebrow.jsx'
@@ -6,7 +7,7 @@ import Reveal from './ui/Reveal.jsx'
 
 const services = [
   {
-    title: 'Business websites',
+    title: 'Websites and online stores',
     phone: 'Fast, mobile-first and easy to update.',
     desktop:
       'Fast, mobile-first and easy to update. Built to load in a blink and look sharp on every phone.',
@@ -18,14 +19,14 @@ const services = [
       'Enquiries, bookings and reminders that reach you on WhatsApp, with instant replies while you work.',
   },
   {
-    title: 'SEO and Google profile',
+    title: 'Google and local SEO',
     phone: 'Show up when people nearby search on Google Search and Maps.',
     desktop: 'Show up when people nearby search for what you sell, on Google Search and Maps.',
   },
   {
-    title: 'Bookings, payments and dashboards',
-    phone: 'UPI and card payments, orders and numbers in one admin panel.',
-    desktop: 'Take UPI and card payments, manage orders and see your numbers in one admin panel.',
+    title: 'Booking systems and dashboards',
+    phone: 'Bookings, payments and numbers in one admin panel.',
+    desktop: 'Take bookings and payments, manage orders and see your numbers in one admin panel.',
   },
 ]
 
@@ -48,21 +49,30 @@ export default function Services() {
             </div>
           </div>
 
-          <ol className="flex flex-col border-t border-line-strong">
-            {services.map(({ title, phone, desktop }, index) => (
-              <li key={title} className="flex gap-4 border-b border-line-strong py-5 md:gap-6 md:py-7">
-                <span className="min-w-[22px] pt-1 font-heading text-[14px] text-muted-light md:min-w-7 md:pt-1.5 md:text-[15px]">
-                  0{index + 1}
-                </span>
-                <div className="flex flex-col gap-1.5 md:gap-2">
-                  <h3 className="text-[21px] font-medium tracking-[-0.02em] md:text-[26px]">{title}</h3>
-                  <p className="text-[15px] leading-[1.55] text-body md:text-[16px] md:leading-[1.6]">
-                    <Copy phone={phone} desktop={desktop} />
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <div className="flex flex-col items-start gap-6 md:gap-8">
+            <ol className="flex w-full flex-col border-t border-line-strong">
+              {services.map(({ title, phone, desktop }, index) => (
+                <li key={title} className="flex gap-4 border-b border-line-strong py-5 md:gap-6 md:py-7">
+                  <span className="min-w-[22px] pt-1 font-heading text-[14px] text-muted-light md:min-w-7 md:pt-1.5 md:text-[15px]">
+                    0{index + 1}
+                  </span>
+                  <div className="flex flex-col gap-1.5 md:gap-2">
+                    <h3 className="text-[21px] font-medium tracking-[-0.02em] md:text-[26px]">{title}</h3>
+                    <p className="text-[15px] leading-[1.55] text-body md:text-[16px] md:leading-[1.6]">
+                      <Copy phone={phone} desktop={desktop} />
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <a
+              href="/services"
+              className="inline-flex items-center gap-2.5 rounded-full bg-ink px-[22px] py-[13px] text-[15px] font-medium text-white hover:text-white"
+            >
+              See all services
+              <ArrowIcon strokeWidth={2.2} />
+            </a>
+          </div>
         </Container>
       </Reveal>
     </section>

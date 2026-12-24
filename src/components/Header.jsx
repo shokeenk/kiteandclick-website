@@ -3,14 +3,16 @@ import ArrowIcon from './ui/ArrowIcon.jsx'
 import Container from './ui/Container.jsx'
 import LogoMark from './ui/LogoMark.jsx'
 
-const links = [
-  { href: '#work', label: 'Work' },
-  { href: '#services', label: 'Services' },
-  { href: '#process', label: 'Process' },
-  { href: '#faq', label: 'FAQ' },
-]
-
-export default function Header() {
+// `current` is the page being shown: "home" or "services".
+export default function Header({ current }) {
+  // Homepage sections are plain #links there, and /#links from other pages.
+  const home = current === 'home' ? '' : '/'
+  const links = [
+    { href: `${home}#work`, label: 'Work' },
+    { href: '/services', label: 'Services', isCurrent: current === 'services' },
+    { href: `${home}#process`, label: 'Process' },
+    { href: `${home}#faq`, label: 'FAQ' },
+  ]
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
@@ -24,7 +26,7 @@ export default function Header() {
     <header className="sticky top-0 z-10 border-b border-line bg-canvas md:bg-canvas/93">
       <Container className="flex items-center justify-between gap-3 py-3.5 md:gap-4 md:py-[18px]">
         <a
-          href="#top"
+          href={home || '#top'}
           className="flex items-center gap-2 font-heading text-[20px] font-medium tracking-[-0.03em] md:gap-2.5 md:text-[24px]"
         >
           <LogoMark className="h-[27px] w-6 md:h-[34px] md:w-[30px]" />
@@ -32,13 +34,18 @@ export default function Header() {
         </a>
 
         <nav aria-label="Main" className="flex items-center gap-7 text-[15px] font-medium max-md:hidden">
-          {links.map(({ href, label }) => (
-            <a key={href} href={href}>
+          {links.map(({ href, label, isCurrent }) => (
+            <a
+              key={href}
+              href={href}
+              aria-current={isCurrent ? 'page' : undefined}
+              className="aria-[current=page]:text-accent"
+            >
               {label}
             </a>
           ))}
           <a
-            href="#demo"
+            href={`${home}#demo`}
             className="inline-flex items-center gap-2.5 rounded-full bg-ink px-[22px] py-[13px] text-white hover:text-white"
           >
             Get a free demo
@@ -48,7 +55,7 @@ export default function Header() {
 
         <div className="flex items-center gap-2 md:hidden">
           <a
-            href="#demo"
+            href={`${home}#demo`}
             onClick={() => setOpen(false)}
             className="rounded-full bg-ink px-4 py-[11px] text-[14px] font-semibold text-white hover:text-white"
           >
@@ -84,12 +91,13 @@ export default function Header() {
         hidden={!open}
         className="absolute inset-x-0 top-full border-y border-line bg-canvas px-5 py-2 md:hidden"
       >
-        {links.map(({ href, label }) => (
+        {links.map(({ href, label, isCurrent }) => (
           <a
             key={href}
             href={href}
+            aria-current={isCurrent ? 'page' : undefined}
             onClick={() => setOpen(false)}
-            className="block border-b border-line py-4 font-heading text-[21px] font-medium tracking-[-0.02em] last:border-b-0"
+            className="block border-b border-line py-4 font-heading text-[21px] font-medium tracking-[-0.02em] last:border-b-0 aria-[current=page]:text-accent"
           >
             {label}
           </a>

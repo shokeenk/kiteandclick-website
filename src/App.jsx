@@ -12,7 +12,7 @@ import Footer from './components/Footer.jsx'
 export default function App() {
   return (
     <>
-      <Header />
+      <Header current="home" />
       <main>
         <Hero />
         <WorkPreview />
