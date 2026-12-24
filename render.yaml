@@ -13,6 +13,13 @@ services:
       - key: VITE_WEB3FORMS_KEY
         sync: false
     routes:
+      # The services page has its own HTML file. Keep these above the catch-all.
+      - type: rewrite
+        source: /services
+        destination: /services.html
+      - type: rewrite
+        source: /services/
+        destination: /services.html
       # Real files (images, robots.txt, sitemap.xml) are still served as they are.
       - type: rewrite
         source: /*

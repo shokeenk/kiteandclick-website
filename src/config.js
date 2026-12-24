@@ -14,5 +14,8 @@ export const demoRequestUrl = (customerNumber) =>
     `Hi Kite & Click, I'd like a free website demo. My WhatsApp number is ${formatIndianMobile(customerNumber)}.`,
   )
 
+export const quoteUrl = (subject) =>
+  whatsappLink(WHATSAPP_NUMBER, `Hi Kite & Click, I'd like a quote for ${subject}.`)
+
 export const INSTAGRAM_URL = 'https://www.instagram.com/kiteandclick/'
 export const LINKEDIN_URL = 'https://www.linkedin.com/company/kiteandclick/'
