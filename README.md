@@ -61,6 +61,10 @@ Google Analytics and Meta Pixel load only when `VITE_GA_ID` and `VITE_META_PIXEL
 
 The services and packages on `/services` are lists in `src/servicesData.js`. The page has its own title and description in `services.html`. The four services on the homepage are in `src/components/Services.jsx`.
 
+## Edit the clinic and coaching pages
+
+The words are in `src/clinics.jsx` and `src/coaching.jsx`, and both use the layout in `src/IndustryPage.jsx`. Titles and descriptions are in `website-design-for-clinics.html` and `website-design-for-coaching-institutes.html`. The links on `/services` and in the footer come from `src/industryLinks.js`.
+
 ## Deploy
 
 `render.yaml` sets the site up as a Render Static Site. Every push to `main` deploys it. Settings such as the leads sheet and analytics IDs are listed in `.env.example`. Their values go in the Render dashboard, not in this repo.
@@ -69,7 +73,7 @@ The services and packages on `/services` are lists in `src/servicesData.js`. The
 
 - Page title, description and share tags: `index.html`, `services.html` and `privacy.html`
 - Privacy page text: `src/components/PrivacyContent.jsx`
-- Client quotes: `src/components/Clients.jsx`
+- Client quotes: `src/clientsData.js`
 - "Page not found" page: `404.html` and `src/NotFoundPage.jsx`
 - Business data for Google: `src/structuredData.js`
 - Colours and fonts: `tailwind.config.js`

@@ -4,9 +4,11 @@ import Container from './ui/Container.jsx'
 import LogoMark from './ui/LogoMark.jsx'
 
 // `current` is the page being shown, such as "home" or "services".
-export default function Header({ current }) {
+// Pages with their own demo form set `hasDemoForm`, so the button stays there.
+export default function Header({ current, hasDemoForm = false }) {
   // Homepage sections are plain #links there, and /#links from other pages.
   const home = current === 'home' ? '' : '/'
+  const demo = hasDemoForm ? '#demo' : `${home}#demo`
   const links = [
     { href: `${home}#work`, label: 'Work' },
     { href: '/services', label: 'Services', isCurrent: current === 'services' },
@@ -45,7 +47,7 @@ export default function Header({ current }) {
             </a>
           ))}
           <a
-            href={`${home}#demo`}
+            href={demo}
             className="inline-flex items-center gap-2.5 rounded-full bg-ink px-[22px] py-[13px] text-white hover:text-white"
           >
             Get a free demo
@@ -55,7 +57,7 @@ export default function Header({ current }) {
 
         <div className="flex items-center gap-2 md:hidden">
           <a
-            href={`${home}#demo`}
+            href={demo}
             onClick={() => setOpen(false)}
             className="rounded-full bg-ink px-4 py-[11px] text-[14px] font-semibold text-white hover:text-white"
           >

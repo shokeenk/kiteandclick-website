@@ -27,6 +27,18 @@ services:
         source: /services/
         destination: /services.html
       - type: rewrite
+        source: /website-design-for-clinics
+        destination: /website-design-for-clinics.html
+      - type: rewrite
+        source: /website-design-for-clinics/
+        destination: /website-design-for-clinics.html
+      - type: rewrite
+        source: /website-design-for-coaching-institutes
+        destination: /website-design-for-coaching-institutes.html
+      - type: rewrite
+        source: /website-design-for-coaching-institutes/
+        destination: /website-design-for-coaching-institutes.html
+      - type: rewrite
         source: /privacy
         destination: /privacy.html
       - type: rewrite
