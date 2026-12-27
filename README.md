@@ -69,6 +69,8 @@ The services and packages on `/services` are lists in `src/servicesData.js`. The
 
 - Page title, description and share tags: `index.html`, `services.html` and `privacy.html`
 - Privacy page text: `src/components/PrivacyContent.jsx`
+- Client quotes: `src/components/Clients.jsx`
+- "Page not found" page: `404.html` and `src/NotFoundPage.jsx`
 - Business data for Google: `src/structuredData.js`
 - Colours and fonts: `tailwind.config.js`
 - Icons, share image, robots.txt and sitemap: `public/`
