@@ -3,6 +3,7 @@ import Hero from './components/Hero.jsx'
 import WorkPreview from './components/WorkPreview.jsx'
 import Statement from './components/Statement.jsx'
 import SelectedWork from './components/SelectedWork.jsx'
+import Clients from './components/Clients.jsx'
 import Services from './components/Services.jsx'
 import Process from './components/Process.jsx'
 import FAQ from './components/FAQ.jsx'
@@ -18,6 +19,7 @@ export default function App() {
         <WorkPreview />
         <Statement />
         <SelectedWork />
+        <Clients />
         <Services />
         <Process />
         <FAQ />

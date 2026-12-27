@@ -7,7 +7,7 @@ export default {
       colors: {
         canvas: '#EEEEEC', // page background
         white: '#FFFFFF',
-        ink: '#111110', // text
+        ink: '#0D1D3E', // text, dark buttons and dark sections
         body: '#4A4A47', // body grey
         muted: {
           DEFAULT: '#5C5C58',
@@ -17,7 +17,8 @@ export default {
           DEFAULT: '#DCDCD8', // borders
           strong: '#CFCFCA',
         },
-        accent: '#2F6C29',
+        accent: '#005CE6', // text, links, icons and highlights
+        brand: '#0066FF', // logo blue: only the logo and large decorative shapes
         error: '#B3261E', // form errors
         lead: '#3E3E3B', // hero paragraph, footer links
         navy: {
@@ -26,7 +27,7 @@ export default {
         },
         charcoal: '#1A1A19', // Global FUT Services card
         ondark: {
-          DEFAULT: '#C9C9C4', // text on black
+          DEFAULT: '#C9C9C4', // text on ink
           soft: '#B5B5B0',
           muted: '#A3A39E',
         },

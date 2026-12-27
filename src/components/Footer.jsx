@@ -15,7 +15,7 @@ export default function Footer() {
     <footer className="border-t border-line">
       <Container className="flex flex-col gap-3.5 pt-7 pb-9 text-[14px] text-muted md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-5 md:py-10">
         <span className="flex items-center gap-2 font-heading text-[18px] font-medium text-ink md:gap-2.5">
-          <LogoMark lazy className="h-[25px] w-[22px]" />
+          <LogoMark lazy className="h-[25px] w-[23px]" />
           kite &amp; click
         </span>
         <span>Delhi, India</span>

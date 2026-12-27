@@ -93,7 +93,7 @@ function DemoBadge() {
         </text>
       </svg>
       <div className="absolute inset-[58px] flex items-center justify-center rounded-full bg-white md:inset-[70px]">
-        <LogoMark lazy className="h-[52px] w-[46px] md:h-[63px] md:w-14" />
+        <LogoMark lazy className="h-[52px] w-[49px] md:h-[63px] md:w-[59px]" />
       </div>
     </div>
   )

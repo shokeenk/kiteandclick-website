@@ -32,10 +32,11 @@ services:
       - type: rewrite
         source: /privacy/
         destination: /privacy.html
-      # Real files (images, robots.txt, sitemap.xml) are still served as they are.
+      # Any other address shows the "Page not found" page. Real files (images,
+      # robots.txt, sitemap.xml) are still served as they are.
       - type: rewrite
         source: /*
-        destination: /index.html
+        destination: /404.html
     headers:
       # File names in /assets change whenever their content does, so browsers
       # can keep them for a year.

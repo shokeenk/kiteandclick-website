@@ -63,7 +63,7 @@ function CaseCard({ name, meta, text, href, image }) {
           sizes={sizes}
           alt={`${name} website`}
           loading="lazy"
-          className="aspect-16/10 w-full rounded-[10px] object-cover object-top shadow-[0_12px_28px_rgba(17,17,16,0.16)] md:rounded-[12px] md:shadow-[0_18px_40px_rgba(17,17,16,0.16)]"
+          className="aspect-16/10 w-full rounded-[10px] object-cover object-top shadow-[0_12px_28px] shadow-ink/16 md:rounded-[12px] md:shadow-[0_18px_40px]"
         />
       </div>
       <div className="flex items-start justify-between gap-3 md:gap-4">

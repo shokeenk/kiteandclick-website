@@ -18,5 +18,5 @@ const jsonLd = {
 export default defineConfig({
   plugins: [react(), tailwindcss(), jsonLd],
   // One HTML file per page. services.html is served at /services, and so on.
-  build: { rolldownOptions: { input: ['index.html', 'services.html', 'privacy.html'] } },
+  build: { rolldownOptions: { input: ['index.html', 'services.html', 'privacy.html', '404.html'] } },
 })

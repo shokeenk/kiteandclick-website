@@ -3,7 +3,7 @@ import ArrowIcon from './ui/ArrowIcon.jsx'
 import Container from './ui/Container.jsx'
 import LogoMark from './ui/LogoMark.jsx'
 
-// `current` is the page being shown: "home" or "services".
+// `current` is the page being shown, such as "home" or "services".
 export default function Header({ current }) {
   // Homepage sections are plain #links there, and /#links from other pages.
   const home = current === 'home' ? '' : '/'
@@ -29,7 +29,7 @@ export default function Header({ current }) {
           href={home || '#top'}
           className="flex items-center gap-2 font-heading text-[20px] font-medium tracking-[-0.03em] md:gap-2.5 md:text-[24px]"
         >
-          <LogoMark className="h-[27px] w-6 md:h-[34px] md:w-[30px]" />
+          <LogoMark className="h-[27px] w-[25px] md:h-[34px] md:w-8" />
           kite &amp; click
         </a>
 
