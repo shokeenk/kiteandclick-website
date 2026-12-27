@@ -3,7 +3,7 @@ import Copy from './ui/Copy.jsx'
 import Reveal from './ui/Reveal.jsx'
 import SectionHeading from './ui/SectionHeading.jsx'
 
-const questions = [
+const homeQuestions = [
   {
     question: 'Is the demo really free?',
     phone: "Yes. You see a working homepage first. If you don't like it, you owe nothing.",
@@ -29,14 +29,14 @@ const questions = [
   },
 ]
 
-export default function FAQ() {
+export default function FAQ({ heading = 'Questions people ask', questions = homeQuestions }) {
   return (
     <section id="faq">
       <Reveal>
         <Container className="grid gap-6 py-14 md:grid-cols-[repeat(auto-fit,minmax(340px,1fr))] md:gap-12 md:py-[120px]">
-          <SectionHeading eyebrow="FAQ">Questions people ask</SectionHeading>
+          <SectionHeading eyebrow="FAQ">{heading}</SectionHeading>
           <div className="flex flex-col border-t border-line-strong">
-            {questions.map(({ question, phone, desktop }) => (
+            {questions.map(({ question, answer, phone, desktop }) => (
               <details key={question} className="group border-b border-line-strong py-[18px] md:py-6">
                 <summary className="flex items-center justify-between gap-3 font-heading text-[18px] font-medium md:gap-4 md:text-[22px] md:tracking-[-0.01em]">
                   {question}
@@ -48,7 +48,7 @@ export default function FAQ() {
                   </span>
                 </summary>
                 <p className="mt-2.5 text-[15px] leading-[1.55] text-body md:mt-3.5 md:text-[16px] md:leading-[1.6]">
-                  <Copy phone={phone} desktop={desktop} />
+                  {answer ?? <Copy phone={phone} desktop={desktop} />}
                 </p>
               </details>
             ))}

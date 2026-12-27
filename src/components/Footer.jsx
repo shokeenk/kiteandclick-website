@@ -1,9 +1,11 @@
 import { INSTAGRAM_URL, LINKEDIN_URL, WHATSAPP_URL } from '../config.js'
 import { trackWhatsAppClick } from '../lib/analytics.js'
+import { industryLinks } from '../industryLinks.js'
 import Container from './ui/Container.jsx'
 import LogoMark from './ui/LogoMark.jsx'
 
 const links = [
+  ...industryLinks,
   { href: INSTAGRAM_URL, label: 'Instagram' },
   { href: LINKEDIN_URL, label: 'LinkedIn' },
   { href: WHATSAPP_URL, label: 'WhatsApp', onClick: () => trackWhatsAppClick('footer') },

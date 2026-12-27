@@ -15,7 +15,12 @@ export default function App() {
     <>
       <Header current="home" />
       <main>
-        <Hero />
+        <Hero
+          eyebrow="Web design · WhatsApp automation · SEO"
+          title="We build websites."
+          highlight="You get customers."
+          text="Fast, good-looking websites for clinics, academies, shops and coaches, with WhatsApp and Google built in. See a working demo of yours before you pay a rupee."
+        />
         <WorkPreview />
         <Statement />
         <SelectedWork />
