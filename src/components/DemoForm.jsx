@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { demoRequestUrl } from '../config.js'
-import { parseIndianMobile } from '../lib/phone.js'
+import { trackLead } from '../lib/analytics.js'
+import { parsePhone } from '../lib/phone.js'
 import { sendLead } from '../lib/sendLead.js'
 import ArrowIcon from './ui/ArrowIcon.jsx'
 
@@ -13,6 +14,7 @@ function openWhatsApp(url) {
 
 export default function DemoForm() {
   const inputRef = useRef(null)
+  const honeypotRef = useRef(null)
   const [number, setNumber] = useState('')
   const [error, setError] = useState('')
   const [sentUrl, setSentUrl] = useState('')
@@ -25,24 +27,22 @@ export default function DemoForm() {
 
   function handleSubmit(event) {
     event.preventDefault()
-    const mobile = parseIndianMobile(number)
+    const whatsapp = parsePhone(number)
 
-    if (!mobile) {
+    if (!whatsapp) {
       setSentUrl('')
-      setError(
-        number.trim()
-          ? 'Enter a valid 10-digit Indian mobile number, like 98123 45678.'
-          : 'Enter your WhatsApp number.',
-      )
+      setError('Enter a 10-digit Indian number, or start with + and your country code.')
       inputRef.current.focus()
       return
     }
 
-    const url = demoRequestUrl(mobile)
+    const url = demoRequestUrl(whatsapp)
+    const website = honeypotRef.current.value
     setError('')
     setSentUrl(url)
-    sendLead(mobile)
+    sendLead({ whatsapp, website }) // not awaited, or the new tab gets blocked
     openWhatsApp(url)
+    if (!website) trackLead()
   }
 
   const border = error
@@ -77,6 +77,13 @@ export default function DemoForm() {
           className="min-w-0 text-[17px] font-medium tracking-normal text-ink normal-case outline-none placeholder:text-[#757575]"
         />
       </label>
+      {/* Honeypot: people never see this field, but bots fill it in. */}
+      <div className="sr-only" aria-hidden="true">
+        <label>
+          Leave this empty
+          <input ref={honeypotRef} type="text" name="website" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
       {error && (
         <p
           id="demo-error"
@@ -99,13 +106,29 @@ export default function DemoForm() {
         <p className="mt-0.5 text-center text-[13px] text-muted md:hidden">
           Free. No payment to see your demo.
         </p>
+        {/* From 768px there is room for one message, so errors and the
+            success text take this line's place. */}
+        <p
+          className={`mt-1.5 text-center text-[13px] leading-[1.4] text-muted md:mt-2.5 md:text-left ${error || sentUrl ? 'md:hidden' : ''}`}
+        >
+          We&apos;ll only use your number to contact you about your demo.{' '}
+          <a href="/privacy" className="underline underline-offset-2">
+            Privacy
+          </a>
+        </p>
         <div role="status">
           {sentUrl && (
             <p className="mt-3 text-center text-[14px] leading-[1.4] font-medium text-accent md:mt-2.5 md:text-left">
               Almost done! Press send in WhatsApp and we&apos;ll reply within a few hours.{' '}
-              <a href={sentUrl} target="_blank" rel="noopener" className="underline underline-offset-2">
+              {/* A button, not a link: Google Analytics records the address of
+                  clicked links, and this one contains the visitor's number. */}
+              <button
+                type="button"
+                onClick={() => openWhatsApp(sentUrl)}
+                className="cursor-pointer underline underline-offset-2"
+              >
                 Open WhatsApp again
-              </a>
+              </button>
             </p>
           )}
         </div>

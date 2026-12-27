@@ -1,3 +1,4 @@
+import { trackQuoteClick } from '../lib/analytics.js'
 import { packages } from '../servicesData.js'
 import ArrowIcon from './ui/ArrowIcon.jsx'
 import Container from './ui/Container.jsx'
@@ -56,6 +57,7 @@ function PackageCard({ name, items, popular = false }) {
       </ul>
       <a
         href="/#demo"
+        onClick={() => trackQuoteClick(`${name} package`)}
         className={`mt-auto flex items-center justify-between gap-3 rounded-full py-[15px] pr-4 pl-6 text-[16px] font-semibold ${
           popular
             ? 'bg-white text-ink hover:text-ink focus-visible:outline-white'

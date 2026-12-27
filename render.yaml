@@ -8,18 +8,30 @@ services:
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
     envVars:
-      # Optional: turns on lead emails. The value is set in the Render
-      # dashboard, never here. Redeploy after changing it.
+      # All optional, and explained in .env.example. The values are set in the
+      # Render dashboard, never here. Redeploy after changing one.
+      - key: VITE_LEADS_URL
+        sync: false
+      - key: VITE_GA_ID
+        sync: false
+      - key: VITE_META_PIXEL_ID
+        sync: false
       - key: VITE_WEB3FORMS_KEY
         sync: false
     routes:
-      # The services page has its own HTML file. Keep these above the catch-all.
+      # These pages have their own HTML files. Keep them above the catch-all.
       - type: rewrite
         source: /services
         destination: /services.html
       - type: rewrite
         source: /services/
         destination: /services.html
+      - type: rewrite
+        source: /privacy
+        destination: /privacy.html
+      - type: rewrite
+        source: /privacy/
+        destination: /privacy.html
       # Real files (images, robots.txt, sitemap.xml) are still served as they are.
       - type: rewrite
         source: /*
