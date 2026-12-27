@@ -1,4 +1,5 @@
 import { quoteUrl } from '../config.js'
+import { trackQuoteClick } from '../lib/analytics.js'
 import ArrowIcon from './ui/ArrowIcon.jsx'
 import Container from './ui/Container.jsx'
 import Reveal from './ui/Reveal.jsx'
@@ -13,6 +14,7 @@ export default function ServiceGroup({ title, quoteFor, services, white }) {
             <SectionHeading>{title}</SectionHeading>
             <a
               href={quoteUrl(quoteFor)}
+              onClick={() => trackQuoteClick(title)}
               className="inline-flex items-center gap-2 py-1.5 text-[15px] font-semibold underline decoration-line-strong decoration-1 underline-offset-[6px]"
             >
               Get a quote
