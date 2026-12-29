@@ -44,6 +44,10 @@ services:
       - type: rewrite
         source: /privacy/
         destination: /privacy.html
+      # The WhatsApp demo sent to prospects (public/whatsapp-demo.html).
+      - type: rewrite
+        source: /whatsapp-demo
+        destination: /whatsapp-demo.html
       # Any other address shows the "Page not found" page. Real files (images,
       # robots.txt, sitemap.xml) are still served as they are.
       - type: rewrite
