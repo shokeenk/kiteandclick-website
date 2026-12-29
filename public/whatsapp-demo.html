@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WhatsApp Automation Demo | Kite &amp; Click</title>
+<!-- A stand-alone demo to send to prospects. It uses none of the site's React code.
+     Links: /whatsapp-demo.html#shop opens the shop bot, and #shop-gupta-sweets
+     also puts "Gupta Sweets" in it. Types: general, broadband, shop, coaching, clinic. -->
+<meta name="description" content="Chat with a sample WhatsApp bot as a customer and see what reaches the owner. In English and Hindi.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kite &amp; Click">
+<meta property="og:url" content="https://kiteandclick.com/whatsapp-demo.html">
+<meta property="og:title" content="WhatsApp Automation Demo | Kite &amp; Click">
+<meta property="og:description" content="Chat as a customer and see what reaches the owner. In English and Hindi.">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://kiteandclick.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kite &amp; Click: We build websites. You get customers.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1533);--ink:light-dark(#0c1a40,#eaf0ff);--soft:light-dark(#4a5679,#aebbe0);--line:light-dark(#d5dcef,#2a3a6b);--card:light-dark(#fff,#101f49);--tint:light-dark(#eaf0ff,#1a2d63);--blue:#1f4fe0;--field:light-dark(#1f4fe0,#16339a);--field2:light-dark(#3463ee,#1c3fb4);--hot:light-dark(#d5322b,#ff8a80);--navy:#0c1a40}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Anek Devanagari","Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}h1,h2{font-weight:700;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}h2{font-size:clamp(28px,4vw,40px)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #ffb3ad;outline-offset:2px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:linear-gradient(135deg,transparent 0 30%,var(--field2) 30% 62%,transparent 62%) var(--field);color:#fff;padding-top:22px}
+.brand{display:flex;justify-content:space-between;gap:16px;font-weight:600;margin-bottom:clamp(22px,3vw,38px)}.brand b{font-size:20px;font-weight:700}
+.top h1{font-size:clamp(33px,5vw,52px);max-width:24ch}
+.intro{font-size:18px;max-width:56ch;margin-top:12px}
+.set{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;margin:24px 0 28px}
+.set span{display:block;font-size:15px;margin-bottom:6px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{min-height:44px;padding:6px 16px;border:1.5px solid #fff;border-radius:8px;background:transparent;color:#fff;font-weight:600}
+.pick button[aria-pressed=true]{background:#fff;color:#1a3fb8}
+#bname{height:44px;width:min(270px,100%);border:0;border-radius:8px;padding:0 14px;background:#fff;color:#0c1a40;font-size:16px}
+</style>
+<header class="band top"><div class="in">
+<div class="brand"><b>kite &amp; click</b><span>Live demo</span></div>
+<h1>Your WhatsApp, answering every customer by itself</h1>
+<p class="intro">Chat as a customer on the phone, then see what reaches you, the owner.</p>
+<div class="set">
+<div><span id="kl">Type of business</span><div class="pick" id="pick" role="group" aria-labelledby="kl"></div></div>
+<label><span>Put your business name here</span><input id="bname" maxlength="32" autocomplete="off"></label>
+</div>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:stretch}
+.phone{background:var(--navy);border-radius:38px;padding:11px;box-shadow:0 22px 50px #0005;height:680px}
+.scr{height:100%;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;background:light-dark(#eef2fb,#0d1a3e);color:var(--ink)}
+.hd{display:flex;align-items:center;gap:11px;padding:13px 14px;background:light-dark(#fff,#13234f);border-bottom:1px solid var(--line)}
+.av{flex:none;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px;padding-top:2px}
+.hd div{flex:1}.hd b{display:block;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hd small{font-size:14px;color:var(--soft)}
+.hd button{min-height:44px;border:0;background:none;color:light-dark(#1f4fe0,#9db8ff);font-weight:600;padding:0 4px}
+#log{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.m{max-width:86%;padding:9px 12px 7px;border-radius:14px;white-space:pre-line;overflow-wrap:anywhere;line-height:1.4;animation:in .22s ease-out}
+.bot{align-self:start;background:var(--card);border-bottom-left-radius:3px}.me{align-self:end;background:#1f4fe0;color:#fff;border-bottom-right-radius:3px}
+.m small{display:block;font-size:13px;opacity:.75;text-align:right;line-height:1.2;margin-top:2px}.m em{display:block;font-style:normal;font-size:13px;font-weight:600;color:light-dark(#1f4fe0,#9db8ff)}
+.note{align-self:center;text-align:center;font-size:14px;font-weight:600;color:var(--hot);padding:2px 10px}
+.opts{display:grid;gap:6px;width:86%;animation:in .22s ease-out}
+.opts button{min-height:44px;border:1.5px solid light-dark(#9fb4f3,#3e5cb8);background:var(--card);color:light-dark(#1a3fb8,#c3d3ff);border-radius:11px;font-weight:600;padding:7px 12px;line-height:1.25}
+.opts button:hover{background:var(--tint)}
+.ty{align-self:start;background:var(--card);border-radius:14px;padding:9px 14px;color:var(--soft);font-size:14px}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.send{display:flex;gap:8px;padding:10px;background:light-dark(#fff,#13234f);border-top:1px solid var(--line)}
+.send input{flex:1;height:44px;border:1px solid var(--line);border-radius:22px;padding:0 16px;background:var(--bg);font-size:16px}
+.send button,.go{min-height:44px;border:0;border-radius:22px;background:#1f4fe0;color:#fff;font-weight:600;padding:0 18px}
+
+.own{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;box-shadow:0 22px 50px #0003;height:680px}
+.own h2{font-size:27px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.nums b{display:block;font-size:36px;line-height:1;font-variant-numeric:tabular-nums}.nums span{font-size:14px;line-height:1.25;display:block;color:var(--soft)}
+#feed{flex:1;overflow-y:auto;list-style:none;min-height:150px}
+#feed li{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:4px 12px;padding:11px 8px;border-bottom:1px solid var(--line);line-height:1.35}
+#feed b{font-weight:600}#feed .call b{color:var(--hot)}#feed time{font-size:14px;color:var(--soft)}
+#feed .new{background:var(--tint);animation:in .3s ease-out}
+.act{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:12px}
+.act p{font-size:15px;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row button{min-height:44px;border:1.5px solid light-dark(#1f4fe0,#6d8dff);background:none;color:light-dark(#1a3fb8,#c3d3ff);border-radius:8px;font-weight:600;padding:5px 14px}
+.row button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:light-dark(#fff,#0c1a40)}
+#staff{display:flex;gap:8px}#staff[hidden]{display:none}#staff input{flex:1;height:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:var(--bg);font-size:16px}#staff .go{border-radius:8px}
+.fine{font-size:14px;margin-top:18px}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}.phone{width:min(400px,100%);margin:auto;height:640px}.own{height:auto}#feed{max-height:330px}}
+@media(max-width:480px){#feed li{grid-template-columns:minmax(0,1fr) auto}#feed p{grid-column:1/-1;grid-row:2}}
+</style>
+<div class="stage">
+<div class="phone"><div class="scr">
+<div class="hd"><span class="av" id="av"></span><div><b id="hn"></b><small id="hs">Replies day and night</small></div><button id="reset">Restart</button></div>
+<div id="log" role="log" aria-live="polite" tabindex="0" aria-label="Chat with the bot"></div>
+<form class="send" id="cf"><input id="msg" aria-label="Type as a customer" placeholder="Type as a customer" autocomplete="off"><button>Send</button></form>
+</div></div>
+<section class="own" id="owner">
+<h2>What you see</h2>
+<div class="nums"><div><b id="n1"></b><span>replies sent by the bot today</span></div><div><b id="n2"></b><span id="n2l"></span></div><div><b id="n3"></b><span>waiting for you</span></div></div>
+<ul id="feed" tabindex="0" aria-label="Updates for the owner"></ul>
+<div class="act">
+<p>You can also message customers first. Tap one and look at the phone.</p>
+<div class="row" id="out"></div>
+<div class="row"><button id="take" aria-pressed="false">Take over this chat</button></div>
+<form id="staff" hidden><input id="smsg" aria-label="Reply as the owner" placeholder="Reply as the owner" autocomplete="off"><button class="go">Reply</button></form>
+</div>
+</section>
+</div>
+<p class="fine">This is a demo page and sends no real messages. Prices, customers and counts are samples; yours replace them.</p>
+</div></header>
+
+<style>
+.does{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px 60px}
+.does ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:0 36px}
+.does li{padding:16px 0;border-top:1.5px solid var(--line)}.does h3{font-size:19px;line-height:1.25;margin-bottom:3px}.does li p{color:var(--soft)}
+@media(max-width:820px){.does{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="in does">
+<h2>What the bot takes off your hands</h2>
+<ul>
+<li><h3>Same questions, all day</h3><p>Price, timing, location and availability, answered in seconds in English or Hindi.</p></li>
+<li><h3>Leads that slip away</h3><p>Every enquiry is saved with name, area and what they want, ready for you to call.</p></li>
+<li><h3>Orders and bookings</h3><p>The customer picks, confirms and gets a receipt without waiting for you to come online.</p></li>
+<li><h3>Payment follow-ups</h3><p>Due dates and renewals go out on time with a way to pay, so you don't have to chase.</p></li>
+<li><h3>Offers to old customers</h3><p>Festival and renewal offers go to the people who agreed to hear from you.</p></li>
+<li><h3>Chats that need a person</h3><p>The bot hands over when it can't help. You reply, and it stays quiet until you're done.</p></li>
+</ul></div></section>
+
+<style>
+.start{background:var(--field);color:#fff}.start ol{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:26px 0}
+.start li{border-top:3px solid #fff;padding-top:12px}.start h3{font-size:20px;line-height:1.2;margin-bottom:4px}
+.start a{color:#fff;font-weight:600}.end{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;border-top:1px solid #ffffff66;padding-top:16px;font-size:15px}.end p{max-width:64ch}
+@media(max-width:820px){.start ol{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.start ol{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band start"><div class="in">
+<h2>How we get yours running</h2>
+<ol>
+<li><h3>You share the basics</h3><p>Price list, common questions, a phone number for the bot and your business proof.</p></li>
+<li><h3>We set up the account</h3><p>Your number goes on the official WhatsApp Business Platform, in your own name.</p></li>
+<li><h3>You test it first</h3><p>You and your staff chat with it and tell us what to change.</p></li>
+<li><h3>It goes live</h3><p>Customers message your number and the bot answers. We stay on for changes.</p></li>
+</ol>
+<div class="end"><p>Meta, which owns WhatsApp, charges its own small fee per message, paid by you directly to Meta. The first 1,000 replies each month are free (as of December 2026).</p><p><a href="/">kiteandclick.com</a></p></div>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const back=['Main menu','मुख्य मेनू','menu'];
+const nameQ=n=>({t:['Your name, please?','आपका नाम बताइए?'],ask:1,set:'name',next:n,o:[['Rohit Verma','रोहित वर्मा'],['Neha Gupta','नेहा गुप्ता']]});
+const human={t:['Sure. I have told our team and someone will reply right here.','ज़रूर। मैंने टीम को बता दिया है, कोई यहीं जवाब देगा।'],ev:['call','Customer wants to talk to a person'],o:[back]};
+const B={
+general:{tab:'General',name:'Your Business',count:'new orders',n:[61,9,1],
+ seed:[['lead','Anita, 110009. Basic, ₹499','9:20 pm'],['pay','Order 512 paid, ₹999','7:48 pm'],['call','Asked for a bulk price','5:05 pm']],
+ out:[['Payment reminder',['Your payment of ₹999 is due on 5 January.','आपका ₹999 का भुगतान 5 जनवरी तक देना है।'],[['Pay ₹999','₹999 भरें','paid']]],['Festival offer',['Festival offer: 10% off every order till Sunday.','त्योहार ऑफ़र: रविवार तक हर ऑर्डर पर 10% की छूट।'],[['Order now','अभी ऑर्डर करें','items']]]],
+ kw:{track:/track|where|status|kab|कहाँ|कब/i,price:/price|rate|cost|kitn|रेट|कीमत/i,items:/order|buy|chahiye|चाहिए|ऑर्डर/i},
+ N:{menu:{t:['Hello! Welcome to {b}. How can we help you?','नमस्ते! {b} में आपका स्वागत है। बताइए, क्या मदद करें?'],o:[['Ask the price','रेट पूछना है','price'],['Place an order','ऑर्डर करना है','items'],['Track my order','ऑर्डर कहाँ पहुँचा?','track'],['Talk to our team','टीम से बात करनी है','human']]},
+ price:{t:['Basic ₹499\nStandard ₹999\nPremium ₹1,499','बेसिक ₹499\nस्टैंडर्ड ₹999\nप्रीमियम ₹1,499'],o:[['Place an order','ऑर्डर करना है','items'],['Talk to our team','टीम से बात करनी है','human']]},
+ items:{t:['Sure! Which one would you like?','ज़रूर! कौन सा चाहिए?'],set:'pick',next:'area',o:[['Basic, ₹499','बेसिक, ₹499'],['Standard, ₹999','स्टैंडर्ड, ₹999'],['Premium, ₹1,499','प्रीमियम, ₹1,499']]},
+ area:{t:['Please send your pin code.','अपना पिन कोड भेजिए।'],ask:1,set:'area',next:'name',o:[['110009','110009'],['110085','110085']]},
+ name:nameQ('how'),
+ how:{t:['Thanks {name}. How will you pay?','धन्यवाद {name}। भुगतान कैसे करेंगे?'],set:'how',next:'done',o:[['UPI now','अभी UPI से'],['Cash on delivery','कैश ऑन डिलीवरी']]},
+ done:{t:['Order 518 confirmed!\n{pick}\nPin code: {area}\n{how}\n\nWe will message you when it ships.','ऑर्डर 518 पक्का!\n{pick}\nपिन कोड: {area}\n{how}\n\nभेजते ही आपको मैसेज करेंगे।'],ev:['lead','{name}, {area}. {pick}. {how}'],o:[back]},
+ track:{t:['Order 518 is packed and leaves today. Expected tomorrow by 6 pm.','ऑर्डर 518 पैक हो चुका है और आज निकलेगा। कल शाम 6 बजे तक पहुँचेगा।'],o:[back,['Talk to our team','टीम से बात करनी है','human']]},
+ paid:{t:['Payment of ₹999 received. Thank you!','₹999 मिल गए। धन्यवाद!'],ev:['pay','Payment received, ₹999'],o:[back]}}},
+broadband:{tab:'Broadband',name:'Your Broadband',count:'new connections asked for',n:[46,5,1],
+ seed:[['pay','Suresh K. renewed 100 Mbps, ₹699','9:42 pm'],['lead','Pooja S., Rohini. 200 Mbps + IPTV','8:15 pm'],['tick','Red light on router, visit booked','6:30 pm']],
+ out:[['Renewal reminder',['Your 100 Mbps plan ends in 2 days. Renew now to keep your internet on.','आपका 100 Mbps प्लान 2 दिन में ख़त्म हो रहा है। इंटरनेट चालू रखने के लिए अभी रिन्यू करें।'],[['Pay ₹699','₹699 भरें','paid']]],['New Year offer',['New Year offer: take 6 months of any plan and get 1 month free.','नए साल का ऑफ़र: कोई भी प्लान 6 महीने का लें, 1 महीना मुफ़्त पाएँ।'],[['See plans','प्लान देखें','plans']]]],
+ kw:{plans:/plan|price|rate|speed|mbps|ott|iptv|kitn|प्लान|कीमत/i,area:/new|connection|कनेक्शन/i,pay:/pay|recharge|renew|bill|रिचार्ज|बिल/i,prob:/slow|problem|not work|down|band|issue|complain|नहीं चल|खराब|समस्या/i},
+ N:{menu:{t:['Namaste! Welcome to {b}. What do you need?','नमस्ते! {b} में आपका स्वागत है। क्या मदद करें?'],o:[['See plans','प्लान देखें','plans'],['Recharge or pay','रिचार्ज या भुगतान','pay'],['Internet not working','इंटरनेट नहीं चल रहा','prob'],['Talk to a person','किसी से बात करें','human']]},
+ plans:{t:['Our most popular plans, per month. Which one suits you?','हमारे सबसे पसंदीदा मासिक प्लान। कौन सा चाहिए?'],set:'pick',next:'area',o:[['50 Mbps, ₹499','50 Mbps, ₹499'],['100 Mbps + OTT apps, ₹699','100 Mbps + OTT ऐप्स, ₹699'],['200 Mbps + IPTV, ₹999','200 Mbps + IPTV, ₹999']]},
+ area:{t:['Which area do you live in?','आप किस इलाके में रहते हैं?'],ask:1,set:'area',next:'name',o:[['Model Town','मॉडल टाउन'],['Rohini','रोहिणी']]},
+ name:nameQ('slot'),
+ slot:{t:['Thanks {name}. When should our technician visit?','धन्यवाद {name}। टेक्नीशियन कब आए?'],set:'slot',next:'done',o:[['Tomorrow, 10 to 12','कल, 10 से 12'],['Tomorrow, 4 to 6','कल, 4 से 6']]},
+ done:{t:['Booked!\n{pick}\n{area}\n{slot}\n\nOur technician will call before coming.','बुक हो गया!\n{pick}\n{area}\n{slot}\n\nआने से पहले टेक्नीशियन कॉल करेगा।'],ev:['lead','{name}, {area}. {pick}. Visit {slot}'],o:[back]},
+ pay:{t:['Your 100 Mbps plan ends on 31 December. Amount due: ₹699.','आपका 100 Mbps प्लान 31 दिसंबर को ख़त्म होगा। बाकी राशि: ₹699।'],o:[['Pay ₹699 by UPI','UPI से ₹699 भरें','paid'],['Change my plan','प्लान बदलें','plans']]},
+ paid:{t:['Payment of ₹699 received. Your plan now runs till 31 January. Thank you!','₹699 मिल गए। आपका प्लान अब 31 जनवरी तक चलेगा। धन्यवाद!'],ev:['pay','100 Mbps renewed till 31 January, ₹699'],o:[back]},
+ prob:{t:['Sorry about that. Is there a red light on your router?','माफ़ कीजिए। क्या आपके राउटर पर लाल लाइट है?'],o:[['Yes, red light','हाँ, लाल लाइट','tick'],['No red light','नहीं','restart']]},
+ restart:{t:['Please switch the router off, wait 30 seconds and switch it on. Is it working now?','राउटर बंद करें, 30 सेकंड रुकें और फिर चालू करें। अब चल रहा है?'],o:[['Yes, it works','हाँ, चल गया','ok'],['Still not working','अभी भी नहीं','tick']]},
+ ok:{t:['Great! Message us any time.','बहुत बढ़िया! कभी भी मैसेज करें।'],o:[back]},
+ tick:{t:['Complaint 2071 is registered. A technician will visit tomorrow between 10 and 12.','शिकायत 2071 दर्ज हो गई है। टेक्नीशियन कल 10 से 12 के बीच आएगा।'],ev:['tick','No. 2071: internet down. Visit tomorrow, 10 to 12'],o:[back]}}},
+shop:{tab:'Shop',name:'Your Shop',count:'new orders',n:[61,9,1],
+ seed:[['lead','Anita R., 110009. Havan kit, ₹349, UPI','9:20 pm'],['pay','Order 512 paid, ₹240','7:48 pm'],['call','Asked for 200 packs, wants a bulk price','5:05 pm']],
+ out:[['Order dispatched',['Your order 518 is on its way. It should reach you tomorrow by 6 pm.','आपका ऑर्डर 518 निकल चुका है। कल शाम 6 बजे तक पहुँच जाएगा।'],[['Track order','ऑर्डर ट्रैक करें','track']]],['Festival offer',['Festival offer: buy 2 havan kits and get dhoop sticks free. Till Sunday.','त्योहार ऑफ़र: 2 हवन किट लें, धूप बत्ती मुफ़्त पाएँ। रविवार तक।'],[['Order now','अभी ऑर्डर करें','items']]]],
+ kw:{items:/price|buy|order kar|chahiye|dhoop|kit|kitn|rate|product|कीमत|चाहिए|धूप/i,track:/track|where|status|kab|order|कहाँ|कब/i,bulk:/bulk|wholesale|quantity|थोक/i},
+ N:{menu:{t:['Namaste! Welcome to {b}. How can we help?','नमस्ते! {b} में आपका स्वागत है। क्या मदद करें?'],o:[['Shop products','सामान देखें','items'],['Track my order','मेरा ऑर्डर कहाँ है','track'],['Bulk order','थोक ऑर्डर','bulk'],['Talk to a person','किसी से बात करें','human']]},
+ items:{t:['Here is what sells most. What would you like?','ये सबसे ज़्यादा बिकते हैं। क्या चाहिए?'],set:'pick',next:'qty',o:[['Dhoop sticks, ₹120','धूप बत्ती, ₹120'],['Cow dung cakes, 12 pcs, ₹99','गोबर के कंडे, 12 पीस, ₹99'],['Havan kit, ₹349','हवन किट, ₹349']]},
+ qty:{t:['How many packs?','कितने पैक?'],ask:1,set:'qty',next:'area',o:[['1','1'],['2','2'],['5','5']]},
+ area:{t:['Please send your delivery pin code.','डिलीवरी का पिन कोड भेजिए।'],ask:1,set:'area',next:'name',o:[['110009','110009'],['110085','110085']]},
+ name:nameQ('how'),
+ how:{t:['We deliver there in 2 days, {name}. How will you pay?','{name}, वहाँ 2 दिन में डिलीवरी हो जाएगी। भुगतान कैसे करेंगे?'],set:'how',next:'done',o:[['UPI now','अभी UPI से'],['Cash on delivery','कैश ऑन डिलीवरी']]},
+ done:{t:['Order 518 confirmed!\n{pick}\nPacks: {qty}\nPin code: {area}\n{how}\n\nWe will message you when it ships.','ऑर्डर 518 पक्का!\n{pick}\nपैक: {qty}\nपिन कोड: {area}\n{how}\n\nभेजते ही आपको मैसेज करेंगे।'],ev:['lead','Order 518. {name}, {area}. {pick} × {qty}. {how}'],o:[back]},
+ track:{t:['Order 518 is packed and leaves today. Expected tomorrow by 6 pm.','ऑर्डर 518 पैक हो चुका है और आज निकलेगा। कल शाम 6 बजे तक पहुँचेगा।'],o:[back,['Talk to a person','किसी से बात करें','human']]},
+ bulk:{t:['How many packs do you need?','आपको कितने पैक चाहिए?'],ask:1,set:'qty',next:'bulkn',o:[['50 to 100','50 से 100'],['More than 100','100 से ज़्यादा']]},
+ bulkn:nameQ('bulkd'),
+ bulkd:{t:['Thank you {name}. The owner will send you a bulk price here.','धन्यवाद {name}। मालिक आपको यहीं थोक दाम भेजेंगे।'],ev:['call','{name} wants a bulk price. Packs: {qty}'],o:[back]}}},
+coaching:{tab:'Coaching',name:'Your Institute',count:'new enquiries',n:[39,7,1],
+ seed:[['lead','Kriti M. Weekend batch, demo class Sunday 11 am','9:05 pm'],['pay','Arjun P. paid 2nd instalment, ₹8,000','7:10 pm'],['lead','Sahil D. MBA entrance, demo class Saturday','4:22 pm']],
+ out:[['Class reminder',['Reminder: your free demo class is on Saturday at 5 pm.','याद दिला दें: आपकी मुफ़्त डेमो क्लास शनिवार शाम 5 बजे है।'],[['I will come','मैं आऊँगा/आऊँगी','ok'],['Change time','समय बदलें','slot']]],['Fee reminder',['Your 2nd instalment of ₹8,000 is due on 5 January.','आपकी दूसरी किस्त ₹8,000, 5 जनवरी तक देनी है।'],[['Pay ₹8,000','₹8,000 भरें','paid']]]],
+ kw:{fees:/fee|price|cost|kitn|instal|फीस|फ़ीस/i,courses:/course|batch|class|admission|कोर्स|बैच/i,slot:/demo|trial|visit|डेमो/i},
+ N:{menu:{t:['Hello! Welcome to {b}. What would you like to know?','नमस्ते! {b} में आपका स्वागत है। क्या जानना चाहेंगे?'],o:[['Courses','कोर्स','courses'],['Fees','फ़ीस','fees'],['Book a free demo class','मुफ़्त डेमो क्लास','courses'],['Talk to a counsellor','काउंसलर से बात करें','human']]},
+ courses:{t:['Which course are you interested in?','कौन से कोर्स में रुचि है?'],set:'pick',next:'name',o:[['MBA entrance, weekday batch','MBA एंट्रेंस, वीकडे बैच'],['MBA entrance, weekend batch','MBA एंट्रेंस, वीकेंड बैच'],['Interview preparation','इंटरव्यू की तैयारी']]},
+ fees:{t:['Weekday batch ₹24,000\nWeekend batch ₹20,000\nInterview preparation ₹8,000\n\nYou can pay in 3 instalments.','वीकडे बैच ₹24,000\nवीकेंड बैच ₹20,000\nइंटरव्यू तैयारी ₹8,000\n\n3 किस्तों में दे सकते हैं।'],o:[['Book a free demo class','मुफ़्त डेमो क्लास','courses'],['Talk to a counsellor','काउंसलर से बात करें','human']]},
+ name:nameQ('slot'),
+ slot:{t:['Pick a time for the free demo class.','मुफ़्त डेमो क्लास का समय चुनें।'],set:'slot',next:'done',o:[['Saturday, 5 pm','शनिवार, शाम 5 बजे'],['Sunday, 11 am','रविवार, सुबह 11 बजे']]},
+ done:{t:['Your seat is booked for {slot}. We will send a reminder that morning.','{slot} के लिए आपकी सीट बुक है। उसी सुबह याद दिला देंगे।'],ev:['lead','{name}. {pick}. Demo class {slot}'],o:[back]},
+ paid:{t:['Received ₹8,000. Your receipt is on its way. Thank you!','₹8,000 मिल गए। रसीद भेज रहे हैं। धन्यवाद!'],ev:['pay','2nd instalment received, ₹8,000'],o:[back]},
+ ok:{t:['See you there!','मिलते हैं!'],o:[back]}}},
+clinic:{tab:'Clinic',name:'Your Clinic',count:'new appointments',n:[33,8,0],
+ seed:[['lead','Meena T. Check-up, tomorrow 11 am','9:31 pm'],['lead','Farhan A. Cleaning, tomorrow 6 pm','8:02 pm'],['pay','Visit fee received, ₹500','6:40 pm']],
+ out:[['Visit reminder',['Reminder: your appointment is tomorrow at 11 am.','याद दिला दें: आपका अपॉइंटमेंट कल सुबह 11 बजे है।'],[['Confirm','पक्का करें','ok'],['Change time','समय बदलें','slot']]],['Check-up due',['It has been 6 months since your last visit. Would you like to book a check-up?','आपकी पिछली विज़िट को 6 महीने हो गए हैं। चेक-अप बुक करें?'],[['Book now','अभी बुक करें','book']]]],
+ kw:{book:/book|appoint|doctor|visit|अपॉइंटमेंट|डॉक्टर/i,time:/time|open|timing|address|where|location|समय|पता/i,fees:/fee|price|cost|kitn|फीस|फ़ीस/i},
+ N:{menu:{t:['Hello! This is {b}. How can we help?','नमस्ते! {b} में आपका स्वागत है। क्या मदद करें?'],o:[['Book an appointment','अपॉइंटमेंट बुक करें','book'],['Fees','फ़ीस','fees'],['Timings','समय','time'],['Talk to the front desk','रिसेप्शन से बात करें','human']]},
+ book:{t:['What is the visit for?','किस लिए आना है?'],set:'pick',next:'name',o:[['Check-up','चेक-अप'],['Cleaning','क्लीनिंग'],['Follow-up visit','फ़ॉलो-अप']]},
+ name:nameQ('slot'),
+ slot:{t:['These times are free. Which one works?','ये समय खाली हैं। कौन सा ठीक है?'],set:'slot',next:'done',o:[['Tomorrow, 11 am','कल, सुबह 11 बजे'],['Tomorrow, 6 pm','कल, शाम 6 बजे']]},
+ done:{t:['Booked for {slot}. We will remind you 2 hours before.','{slot} के लिए बुक हो गया। 2 घंटे पहले याद दिला देंगे।'],ev:['lead','{name}. {pick}. {slot}'],o:[back]},
+ fees:{t:['Check-up ₹500\nCleaning from ₹1,200','चेक-अप ₹500\nक्लीनिंग ₹1,200 से'],o:[['Book an appointment','अपॉइंटमेंट बुक करें','book'],back]},
+ time:{t:['Open Monday to Saturday\n10 am to 2 pm, 5 pm to 9 pm','सोमवार से शनिवार\nसुबह 10 से 2, शाम 5 से 9'],o:[['Book an appointment','अपॉइंटमेंट बुक करें','book'],back]},
+ ok:{t:['Thank you. See you then!','धन्यवाद। तब मिलते हैं!'],o:[back]}}}};
+const K={lead:'New lead',pay:'Paid',tick:'Complaint',call:'Needs you'};
+let biz='general',names={},lang=0,cur=null,ctx={},owner=false,run=0,n=[0,0,0];
+const now=()=>new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true});
+const nm=()=>(names[biz]||'').trim()||B[biz].name;
+const fill=(s,own)=>s.replace(/\{(\w+)\}/g,(_,k)=>k==='b'?nm():(ctx[k]?ctx[k][own?0:1]:(own?'Customer':'')));
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const down=()=>{$('log').scrollTop=$('log').scrollHeight};
+const clear=()=>document.querySelectorAll('.opts,.ty').forEach(e=>e.remove());
+function bub(who,text,tag){const m=el('div','m '+who);if(tag)m.append(el('em','',tag));m.append(text,el('small','',now()));$('log').append(m);down()}
+function nums(){$('n1').textContent=n[0];$('n2').textContent=n[1];$('n3').textContent=n[2]}
+function row(kind,text,time,fresh){const li=el('li',kind+(fresh?' new':''));const lab=kind==='lead'&&(biz==='shop'||biz==='general')?'New order':kind==='lead'&&biz==='clinic'?'Booking':K[kind];li.append(el('b','',lab),el('p','',text),el('time','',time));if(fresh){$('feed').querySelectorAll('.new').forEach(e=>e.classList.remove('new'));$('feed').prepend(li);$('feed').scrollTop=0}else $('feed').append(li);return lab}
+function event(ev){const lab=row(ev[0],fill(ev[1],1),now(),1);if(ev[0]==='lead')n[1]++;if(ev[0]==='call')n[2]++;nums();$('log').append(el('div','note','The owner just got this: '+lab))}
+function options(o){const d=el('div','opts');o.forEach(x=>{const b=el('button','',x[lang]);b.type='button';b.onclick=()=>choose(x);d.append(b)});$('log').append(d);down()}
+const node=k=>k==='human'?human:B[biz].N[k];
+function show(k){cur=node(k);bub('bot',fill(cur.t[lang]));n[0]++;nums();if(cur.ev)event(cur.ev);if(cur.o)options(cur.o)}
+function later(f){const r=run;clear();$('log').append(el('div','ty',lang?'लिख रहे हैं…':'typing…'));down();setTimeout(()=>{if(r!==run)return;clear();f()},650)}
+function go(k){later(()=>show(k))}
+function choose(x){clear();bub('me',x[lang]);if(x[3]!=null){lang=x[3];return go('menu')}if(cur&&cur.set&&!x[2])ctx[cur.set]=[x[0],x[lang]];if(owner){n[2]++;nums();return}go(x[2]||cur.next)}
+function typed(t){clear();bub('me',t);if(owner)return;
+ if(/[\u0900-\u097f]/.test(t))lang=1;
+ if(/^(hi+|hello|hey|menu|namaste|start|नमस्ते|मेनू)(?=[\s!.,]|$)/i.test(t))return go('menu');
+ const hit=cur&&cur.o&&cur.o.find(x=>[x[0],x[1]].some(v=>v.toLowerCase()===t.toLowerCase()));
+ if(hit){if(cur.set&&!hit[2])ctx[cur.set]=[hit[0],hit[lang]];return go(hit[2]||cur.next)}
+ if(cur&&cur.ask){ctx[cur.set]=[t,t];return go(cur.next)}
+ if(/person|human|call|owner|staff|baat|बात/i.test(t))return go('human');
+ const k=Object.keys(B[biz].kw).find(k=>B[biz].kw[k].test(t));if(k)return go(k);
+ later(()=>{bub('bot',lang?'इसका सही जवाब हमारी टीम देगी। मैंने उन्हें बता दिया है।':"I'd rather our team answers that one. I have passed it to them.");n[0]++;event(['call','Asked: "'+t+'"']);cur={o:[back]};options([back])})}
+function setOwner(v){owner=v;$('take').setAttribute('aria-pressed',v);$('take').textContent=v?'Give the chat back to the bot':'Take over this chat';$('staff').hidden=!v;$('hs').textContent=v?'You are replying now':'Replies day and night'}
+function title(){$('hn').textContent=nm();$('av').textContent=[...nm()][0].toUpperCase()}
+function boot(){run++;const b=B[biz];lang=0;ctx={};n=[...b.n];setOwner(false);title();
+ $('log').textContent='';$('feed').textContent='';b.seed.forEach(s=>row(...s));$('n2l').textContent=b.count;nums();
+ $('bname').value=names[biz]||'';$('bname').placeholder=b.name;
+ $('pick').querySelectorAll('button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.k===biz));
+ $('out').textContent='';b.out.forEach(o=>{const x=el('button','',o[0]);x.type='button';x.onclick=()=>{run++;clear();if(owner)setOwner(false);bub('bot',fill(o[1][lang]),o[0]);n[0]++;nums();cur={o:o[2]};options(o[2])};$('out').append(x)});
+ bub('me','Hi');cur=null;bub('bot','Namaste! Please choose your language.\nकृपया अपनी भाषा चुनें।');options([['English','English',0,0],['हिंदी','हिंदी',0,1]]);$('log').scrollTop=0}
+Object.keys(B).forEach(k=>{const b=el('button','',B[k].tab);b.type='button';b.dataset.k=k;b.onclick=()=>{biz=k;try{history.replaceState(null,'','#'+k)}catch{}boot()};$('pick').append(b)});
+$('bname').oninput=e=>{names[biz]=e.target.value;title();try{localStorage.setItem('kc-names',JSON.stringify(names))}catch{}};
+$('reset').onclick=boot;
+$('cf').onsubmit=e=>{e.preventDefault();const t=$('msg').value.trim();if(t){$('msg').value='';run++;typed(t)}};
+$('take').onclick=()=>{run++;clear();const was=owner;setOwner(!was);if(was)go('menu');else{n[2]=Math.max(0,n[2]-1);nums();$('smsg').focus({preventScroll:true})}};
+$('staff').onsubmit=e=>{e.preventDefault();const t=$('smsg').value.trim();if(t){$('smsg').value='';bub('bot',t,'Owner')}};
+// #shop opens the shop bot; #shop-gupta-sweets also sets the business name to Gupta Sweets
+const fromHash=()=>{const [k,...w]=location.hash.slice(1).split('-');if(!Object.hasOwn(B,k))return false;const nn=w.filter(Boolean).map(x=>x[0].toUpperCase()+x.slice(1)).join(' ').slice(0,32);const ch=k!==biz||(nn&&nn!==names[k]);biz=k;if(nn)names[k]=nn;return ch};
+addEventListener('hashchange',()=>{if(fromHash())boot()});
+const start=()=>{try{names=JSON.parse(localStorage.getItem('kc-names'))||{}}catch{}fromHash();boot()};
+start();
+}
+</script>
+</body>
+</html>

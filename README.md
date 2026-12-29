@@ -65,6 +65,10 @@ The services and packages on `/services` are lists in `src/servicesData.js`. The
 
 The words are in `src/clinics.jsx` and `src/coaching.jsx`, and both use the layout in `src/IndustryPage.jsx`. Titles and descriptions are in `website-design-for-clinics.html` and `website-design-for-coaching-institutes.html`. The links on `/services` and in the footer come from `src/industryLinks.js`.
 
+## WhatsApp demo
+
+`public/whatsapp-demo.html` is a stand-alone page to send to prospects. Add a business type and name to the link to open it as theirs, such as `/whatsapp-demo.html#shop-gupta-sweets`. The types are `general`, `broadband`, `shop`, `coaching` and `clinic`. Everything in it is sample data and it sends no real messages.
+
 ## Deploy
 
 `render.yaml` sets the site up as a Render Static Site. Every push to `main` deploys it. Settings such as the leads sheet and analytics IDs are listed in `.env.example`. Their values go in the Render dashboard, not in this repo.
