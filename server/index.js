@@ -54,9 +54,9 @@ app.post('/api/chat', rateLimit({ max: 20, windowMs: TEN_MINUTES }), async (requ
   try {
     response.json(await askGemini(messages))
   } catch (error) {
-    // The chatbot uses its built-in answer instead.
+    // Not an error for the visitor: the chatbot uses its built-in answer.
     console.warn('No AI reply:', error.message)
-    response.status(503).json({ error: 'no_reply' })
+    response.json({ reply: null, form: null })
   }
 })
 
