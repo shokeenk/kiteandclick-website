@@ -27,6 +27,24 @@ services:
         source: /services/
         destination: /services.html
       - type: rewrite
+        source: /ai-automation
+        destination: /ai-automation.html
+      - type: rewrite
+        source: /ai-automation/
+        destination: /ai-automation.html
+      - type: rewrite
+        source: /seo
+        destination: /seo.html
+      - type: rewrite
+        source: /seo/
+        destination: /seo.html
+      - type: rewrite
+        source: /management-systems
+        destination: /management-systems.html
+      - type: rewrite
+        source: /management-systems/
+        destination: /management-systems.html
+      - type: rewrite
         source: /website-design-for-clinics
         destination: /website-design-for-clinics.html
       - type: rewrite

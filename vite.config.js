@@ -23,6 +23,9 @@ export default defineConfig({
       input: [
         'index.html',
         'services.html',
+        'ai-automation.html',
+        'seo.html',
+        'management-systems.html',
         'website-design-for-clinics.html',
         'website-design-for-coaching-institutes.html',
         'privacy.html',

@@ -21,12 +21,12 @@ const homeSteps = [
   },
 ]
 
-export default function Process({ steps = homeSteps }) {
+export default function Process({ heading = 'See it first. Pay after.', steps = homeSteps }) {
   return (
     <section id="process" className="border-y border-line bg-white">
       <Reveal>
         <Container className="flex flex-col gap-7 py-14 md:gap-14 md:py-28">
-          <SectionHeading eyebrow="How it works">See it first. Pay after.</SectionHeading>
+          <SectionHeading eyebrow="How it works">{heading}</SectionHeading>
           <ol className="grid gap-3 md:grid-cols-[repeat(auto-fit,minmax(280px,1fr))] md:gap-6">
             {steps.map(({ title, text, phone, desktop }, index) => (
               <li

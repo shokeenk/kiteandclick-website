@@ -10,8 +10,8 @@ export default function ServicesHero() {
           Everything your business <span className="text-accent">needs online.</span>
         </h1>
         <p className="max-w-[620px] text-[16px] leading-[1.6] text-lead md:text-[19px]">
-          Websites, WhatsApp automation, Google and booking systems, built for small businesses. See
-          a free demo before you pay.
+          Websites, AI automation, SEO, management systems and ads, built for small businesses. See a
+          free demo before you pay.
         </p>
       </Container>
     </section>
