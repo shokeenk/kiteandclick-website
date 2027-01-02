@@ -1,16 +1,10 @@
 import { useRef, useState } from 'react'
 import { demoRequestUrl } from '../config.js'
 import { trackLead } from '../lib/analytics.js'
+import { openWhatsApp } from '../lib/openWhatsApp.js'
 import { parsePhone } from '../lib/phone.js'
 import { sendLead } from '../lib/sendLead.js'
 import ArrowIcon from './ui/ArrowIcon.jsx'
-
-function openWhatsApp(url) {
-  const tab = window.open(url, '_blank')
-  if (tab) tab.opener = null
-  // Pop-up blocked, as in some in-app browsers: use this tab instead.
-  else window.location.assign(url)
-}
 
 export default function DemoForm() {
   const inputRef = useRef(null)
@@ -120,8 +114,6 @@ export default function DemoForm() {
           {sentUrl && (
             <p className="mt-3 text-center text-[14px] leading-[1.4] font-medium text-accent md:mt-2.5 md:text-left">
               Almost done! Press send in WhatsApp and we&apos;ll reply within a few hours.{' '}
-              {/* A button, not a link: Google Analytics records the address of
-                  clicked links, and this one contains the visitor's number. */}
               <button
                 type="button"
                 onClick={() => openWhatsApp(sentUrl)}

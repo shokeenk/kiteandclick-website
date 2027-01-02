@@ -8,6 +8,8 @@ const topics = [
     title: 'What we collect',
     text: [
       'Your WhatsApp number, when you ask for a free demo.',
+      'Your name, WhatsApp number, business, city and what you need, when you fill in the form in the chat. A website link and how you work today are optional.',
+      'What you type in the chat.',
       'The page you were on, and the link, website or campaign that brought you to us.',
       'Analytics about visits, such as the pages people view and the type of device they use.',
     ],
@@ -15,7 +17,7 @@ const topics = [
   {
     title: 'Why we collect it',
     text: [
-      'We only use your number to contact you about your demo.',
+      'We only use your details to contact you about your demo or what you asked for.',
       'The rest shows us which pages and campaigns are useful, so we can improve them.',
     ],
   },
@@ -23,14 +25,23 @@ const topics = [
     title: 'Where it is kept',
     text: [
       'We keep demo requests in Google Sheets, and we may get an email alert for each one.',
+      'Details from the chat are emailed to us through a service called Brevo, and stay for a short time in the log of our hosting company, Render.',
       "The form also opens WhatsApp. Messages you send there are covered by WhatsApp's own privacy policy.",
+    ],
+  },
+  {
+    title: 'The chat assistant',
+    text: [
+      "Replies in the chat may be written by Google's Gemini AI. To do that, what you type is sent to Google, which may use it to improve its products and may have people read it.",
+      'Phone numbers and email addresses are removed first, and the form in the chat is never sent to the AI. Please leave out anything else you want to keep private.',
+      'The chat stays in your browser until you close the tab.',
     ],
   },
   {
     title: 'Analytics and ads',
     text: [
       'This site may use Google Analytics and Meta Pixel. They can use cookies to count visits and measure our ads.',
-      'We never send your WhatsApp number to either of them.',
+      'We never send your WhatsApp number, or what you write in the chat, to either of them.',
     ],
   },
 ]

@@ -9,12 +9,12 @@ export default [
     files: ['src/**/*.{js,jsx}'],
     ...reactHooks.configs.flat.recommended,
     languageOptions: {
-      globals: globals.browser,
+      globals: { ...globals.browser, __HAS_CATALOGUE__: 'readonly' },
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
   {
-    files: ['*.config.js', 'scripts/**/*.mjs'],
+    files: ['*.config.js', 'scripts/**/*.mjs', 'server/*.js'],
     languageOptions: { globals: globals.node },
   },
 ]

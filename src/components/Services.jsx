@@ -1,34 +1,10 @@
+import { mainServices } from '../servicesData.js'
 import ArrowIcon from './ui/ArrowIcon.jsx'
 import Container from './ui/Container.jsx'
 import Copy from './ui/Copy.jsx'
 import Eyebrow from './ui/Eyebrow.jsx'
 import LogoMark from './ui/LogoMark.jsx'
 import Reveal from './ui/Reveal.jsx'
-
-const services = [
-  {
-    title: 'Websites and online stores',
-    phone: 'Fast, mobile-first and easy to update.',
-    desktop:
-      'Fast, mobile-first and easy to update. Built to load in a blink and look sharp on every phone.',
-  },
-  {
-    title: 'WhatsApp automation',
-    phone: 'Enquiries, bookings and reminders on WhatsApp, with instant replies.',
-    desktop:
-      'Enquiries, bookings and reminders that reach you on WhatsApp, with instant replies while you work.',
-  },
-  {
-    title: 'Google and local SEO',
-    phone: 'Show up when people nearby search on Google Search and Maps.',
-    desktop: 'Show up when people nearby search for what you sell, on Google Search and Maps.',
-  },
-  {
-    title: 'Booking systems and dashboards',
-    phone: 'Bookings, payments and numbers in one admin panel.',
-    desktop: 'Take bookings and payments, manage orders and see your numbers in one admin panel.',
-  },
-]
 
 export default function Services() {
   return (
@@ -51,13 +27,20 @@ export default function Services() {
 
           <div className="flex flex-col items-start gap-6 md:gap-8">
             <ol className="flex w-full flex-col border-t border-line-strong">
-              {services.map(({ title, phone, desktop }, index) => (
+              {mainServices.map(({ title, href, phone, desktop }, index) => (
                 <li key={title} className="flex gap-4 border-b border-line-strong py-5 md:gap-6 md:py-7">
                   <span className="min-w-[22px] pt-1 font-heading text-[14px] text-muted-light md:min-w-7 md:pt-1.5 md:text-[15px]">
                     0{index + 1}
                   </span>
                   <div className="flex flex-col gap-1.5 md:gap-2">
-                    <h3 className="text-[21px] font-medium tracking-[-0.02em] md:text-[26px]">{title}</h3>
+                    <h3 className="text-[21px] font-medium tracking-[-0.02em] md:text-[26px]">
+                      <a href={href} className="group inline-flex items-center gap-2.5">
+                        {title}
+                        <span className="text-muted-light group-hover:text-accent">
+                          <ArrowIcon size={15} strokeWidth={2} />
+                        </span>
+                      </a>
+                    </h3>
                     <p className="text-[15px] leading-[1.55] text-body md:text-[16px] md:leading-[1.6]">
                       <Copy phone={phone} desktop={desktop} />
                     </p>

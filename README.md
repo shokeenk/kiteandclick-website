@@ -15,6 +15,16 @@ Open http://localhost:5173. To check the production version, run `npm run build`
 
 Before you push, `npm run lint` checks the code for mistakes.
 
+The chatbot works without its API, using built-in answers. To run the API too, open a second terminal:
+
+```sh
+cd server
+npm install
+npm run dev
+```
+
+Its settings are in `server/.env.example`.
+
 ## Change the WhatsApp number
 
 Edit `WHATSAPP_NUMBER` in `src/config.js`: 10 digits, no spaces or +91. The form, buttons, footer and Google business data all use it.
@@ -59,11 +69,26 @@ Google Analytics and Meta Pixel load only when `VITE_GA_ID` and `VITE_META_PIXEL
 
 ## Edit the services page
 
-The services and packages on `/services` are lists in `src/servicesData.js`. The page has its own title and description in `services.html`. The four services on the homepage are in `src/components/Services.jsx`.
+The services and packages on `/services` are lists in `src/servicesData.js`. The five main services on the homepage, in the menu and in the footer are `mainServices` in the same file. The page has its own title and description in `services.html`.
+
+## Edit the AI automation, SEO and management system pages
+
+The words are in `src/ai-automation.jsx`, `src/seo.jsx` and `src/management-systems.jsx`, and all three use the layout in `src/ServicePage.jsx`. Titles and descriptions are in the HTML file with the same name.
 
 ## Edit the clinic and coaching pages
 
 The words are in `src/clinics.jsx` and `src/coaching.jsx`, and both use the layout in `src/IndustryPage.jsx`. Titles and descriptions are in `website-design-for-clinics.html` and `website-design-for-coaching-institutes.html`. The links on `/services` and in the footer come from `src/industryLinks.js`.
+
+## Chatbot
+
+The chatbot is in `src/chat/`, and its API is in `server/`.
+
+- **What the AI knows:** `server/knowledge.md`. The rules it follows are at the top of `server/gemini.js`.
+- **Built-in answers:** `src/chat/answers.js`. The quick replies use these, and so does everything else when the AI can't be reached. Change both files when a service changes.
+- **Catalogue:** save it as `public/kite-and-click-catalogue.pdf` and push. The download button only shows when the file is there.
+- **Open it from a button:** `window.openKCChat('seo')`, or the `ChatButton` component. The topics are `website`, `automation`, `seo`, `management` and `catalogue`.
+
+Leads are emailed to `LEAD_EMAIL` through Brevo. They are also in the log of the `kiteandclick-api` service on Render, on lines that start with `LEAD`. Never put prices or people's names in the knowledge file: this repo is public.
 
 ## WhatsApp demo
 
@@ -71,7 +96,7 @@ The words are in `src/clinics.jsx` and `src/coaching.jsx`, and both use the layo
 
 ## Deploy
 
-`render.yaml` sets the site up as a Render Static Site. Every push to `main` deploys it. Settings such as the leads sheet and analytics IDs are listed in `.env.example`. Their values go in the Render dashboard, not in this repo.
+`render.yaml` sets the site up as a Render Static Site and the chatbot's API as a free Render web service. Every push to `main` deploys the site, and changes in `server/` deploy the API too. Settings such as the leads sheet and analytics IDs are listed in `.env.example`. The API's are in `server/.env.example`. Their values go in the Render dashboard, not in this repo.
 
 ## Where other things live
 
