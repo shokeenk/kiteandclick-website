@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>WhatsApp Automation Demo | Kite &amp; Click</title>
-<!-- A stand-alone demo to send to prospects. It uses none of the site's React code.
+<!-- A stand-alone demo to send to prospects. It is not part of the React site, but
+     has the same chatbot (the script at the end).
      Links: /whatsapp-demo.html#shop opens the shop bot, and #shop-gupta-sweets
      also puts "Gupta Sweets" in it. Types: general, broadband, shop, coaching, clinic. -->
 <meta name="description" content="Chat with a sample WhatsApp bot as a customer and see what reaches the owner. In English and Hindi.">
@@ -276,5 +277,6 @@ const start=()=>{try{names=JSON.parse(localStorage.getItem('kc-names'))||{}}catc
 start();
 }
 </script>
+<script type="module" src="/chat-embed.js"></script>
 </body>
 </html>

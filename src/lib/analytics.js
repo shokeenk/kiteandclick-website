@@ -52,16 +52,19 @@ export function startAnalytics() {
   else window.addEventListener('load', loadAll, { once: true })
 }
 
+// Pages that don't call startAnalytics(), such as the WhatsApp demo, have
+// neither, so these do nothing there.
 function sendToGoogle(name, params) {
-  if (gaId) gtag('event', name, params)
+  if (window.dataLayer) gtag('event', name, params)
 }
 
 function sendToMeta(name) {
-  if (pixelId) window.fbq('track', name)
+  window.fbq?.('track', name)
 }
 
-export function trackLead() {
-  sendToGoogle('generate_lead', { form_name: 'free_demo' })
+// `form` is "free_demo" for the form on the page and "chatbot" for the chat.
+export function trackLead(form = 'free_demo') {
+  sendToGoogle('generate_lead', { form_name: form })
   sendToMeta('Lead')
 }
 

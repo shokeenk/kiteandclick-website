@@ -19,5 +19,12 @@ export const demoRequestUrl = (customerNumber) =>
 export const quoteUrl = (subject) =>
   whatsappLink(studioNumber, `Hi Kite & Click, I'd like a quote for ${subject}.`)
 
+// Sent from the chatbot once the visitor has filled in the details.
+export const chatLeadUrl = (lines) =>
+  whatsappLink(
+    studioNumber,
+    `Hi Kite & Click, here are my details:\n\n${lines.join('\n')}\n\nPlease send me the catalogue and a free demo.`,
+  )
+
 export const INSTAGRAM_URL = 'https://www.instagram.com/kiteandclick/'
 export const LINKEDIN_URL = 'https://www.linkedin.com/company/kiteandclick/'

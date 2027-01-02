@@ -10,13 +10,16 @@ import '@fontsource/inter/latin-500.css'
 import '@fontsource/inter/latin-600.css'
 
 import './index.css'
+import { startChat } from './chat/loader.js'
 import { startAnalytics } from './lib/analytics.js'
 import { rememberVisitSource } from './lib/visitSource.js'
 
-// Shared start-up for every page: fonts, styles, analytics and React.
+// Shared start-up for every page: fonts, styles, analytics, the
+// chatbot and React.
 export function mount(Page) {
   rememberVisitSource()
   startAnalytics()
+  startChat()
   createRoot(document.getElementById('root')).render(
     <StrictMode>
       <ScrollToHash />

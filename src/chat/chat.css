@@ -1,0 +1,472 @@
+/* Plain classes instead of Tailwind ones, because the chatbot also runs on
+   public/whatsapp-demo.html, which has its own styles. The colours and fonts
+   still come from tailwind.config.js. */
+@reference '../index.css';
+
+.kc-chat {
+  color-scheme: light;
+  color: theme('colors.ink');
+  font: 400 15px/1.5 Inter, 'Noto Sans Devanagari', system-ui, sans-serif;
+}
+
+.kc-chat *,
+.kc-chat *::before {
+  box-sizing: border-box;
+}
+
+.kc-chat :is(p, h2) {
+  margin: 0;
+}
+
+.kc-chat :is(button, input) {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+.kc-chat button {
+  cursor: pointer;
+}
+
+.kc-chat :focus-visible {
+  outline: 2px solid theme('colors.accent');
+  outline-offset: 2px;
+}
+
+.kc-chat .kc-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The round button and its first-visit message */
+
+.kc-corner {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.kc-corner > * {
+  pointer-events: auto;
+}
+
+.kc-chat .kc-launcher {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border-radius: 50%;
+  background: theme('colors.accent');
+  box-shadow:
+    0 0 0 3px #fff,
+    0 12px 32px rgb(13 29 62 / 0.28);
+  color: #fff;
+}
+
+.kc-chat .kc-launcher:focus-visible {
+  outline-offset: 5px;
+}
+
+.kc-tip {
+  display: flex;
+  max-width: min(290px, calc(100vw - 32px));
+  border: 1px solid theme('colors.line.DEFAULT');
+  border-radius: 18px 18px 4px 18px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgb(13 29 62 / 0.16);
+}
+
+.kc-chat .kc-tip-text {
+  padding: 13px 0 13px 18px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.kc-chat .kc-tip-close {
+  display: grid;
+  width: 44px;
+  flex: none;
+  place-items: center;
+  color: theme('colors.muted.DEFAULT');
+}
+
+/* The chat itself */
+
+.kc-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  height: 100dvh;
+  flex-direction: column;
+  overflow: hidden;
+  background: theme('colors.canvas');
+}
+
+.kc-chat .kc-panel:focus {
+  outline: none;
+}
+
+@media (min-width: 640px) {
+  .kc-panel {
+    inset: auto 24px 24px auto;
+    width: 380px;
+    height: min(640px, calc(100dvh - 48px));
+    border-radius: 24px;
+    box-shadow: 0 24px 70px rgb(13 29 62 / 0.32);
+  }
+
+  .kc-corner {
+    right: 24px;
+    bottom: 24px;
+  }
+}
+
+.kc-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 10px 14px 18px;
+  background: theme('colors.ink');
+  color: #fff;
+}
+
+.kc-header > div {
+  flex: 1;
+}
+
+.kc-header h2 {
+  color: #fff;
+  font: 500 17px/1.3 'Inter Tight', Inter, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.kc-header p {
+  color: theme('colors.ondark.DEFAULT');
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.kc-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.kc-mark img {
+  display: block;
+  width: 24px;
+  height: auto;
+}
+
+.kc-chat .kc-close {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.kc-chat .kc-close:focus-visible {
+  outline-color: #fff;
+}
+
+.kc-log {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 18px 16px;
+}
+
+.kc-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kc-chat .kc-message {
+  max-width: 88%;
+  border-radius: 18px;
+  padding: 11px 15px;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.kc-bot {
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+  background: #fff;
+}
+
+.kc-user {
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+  background: theme('colors.accent');
+  color: #fff;
+}
+
+.kc-typing {
+  display: flex;
+  gap: 5px;
+}
+
+.kc-typing i {
+  width: 7px;
+  height: 7px;
+  margin: 8px 0;
+  border-radius: 50%;
+  background: theme('colors.muted.light');
+}
+
+.kc-replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.kc-chat .kc-reply {
+  min-height: 42px;
+  border: 1px solid theme('colors.line.strong');
+  border-radius: 21px;
+  padding: 8px 16px;
+  background: #fff;
+  color: theme('colors.accent');
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.kc-chat .kc-reply:hover {
+  border-color: theme('colors.accent');
+}
+
+.kc-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 88%;
+}
+
+.kc-chat .kc-button {
+  display: block;
+  border: 1px solid theme('colors.ink');
+  border-radius: 24px;
+  padding: 12px 22px;
+  background: theme('colors.ink');
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+}
+
+.kc-chat .kc-outline {
+  background: #fff;
+  color: theme('colors.ink');
+}
+
+/* The small form cards */
+
+.kc-card {
+  margin-top: 12px;
+  border: 1px solid theme('colors.line.DEFAULT');
+  border-radius: 18px;
+  padding: 16px;
+  background: #fff;
+}
+
+.kc-card .kc-replies {
+  margin: 0 0 8px;
+}
+
+.kc-card form {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.kc-field label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* 16px text stops iPhones from zooming in on the field. */
+.kc-chat .kc-field input {
+  width: 100%;
+  height: 46px;
+  border: 1px solid theme('colors.muted.light');
+  border-radius: 12px;
+  padding: 0 14px;
+  background: #fff;
+  font-size: 16px;
+}
+
+.kc-chat .kc-field input[aria-invalid='true'] {
+  border-color: theme('colors.error');
+}
+
+.kc-chat input::placeholder {
+  color: #757575;
+  opacity: 1;
+}
+
+.kc-error {
+  color: theme('colors.error');
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.kc-card-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kc-chat .kc-text-button {
+  min-height: 40px;
+  padding: 0 4px;
+  color: theme('colors.muted.DEFAULT');
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.kc-card-buttons .kc-text-button {
+  padding: 0 12px;
+}
+
+/* The text box */
+
+.kc-footer {
+  border-top: 1px solid theme('colors.line.DEFAULT');
+  padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+  background: #fff;
+}
+
+.kc-send {
+  display: flex;
+  gap: 8px;
+}
+
+.kc-chat .kc-send input {
+  min-width: 0;
+  height: 46px;
+  flex: 1;
+  border: 1px solid theme('colors.muted.light');
+  border-radius: 23px;
+  padding: 0 18px;
+  background: #fff;
+  font-size: 16px;
+}
+
+.kc-chat .kc-send button {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: theme('colors.ink');
+  color: #fff;
+}
+
+.kc-chat .kc-send button:disabled {
+  background: theme('colors.line.strong');
+  cursor: default;
+}
+
+.kc-small {
+  color: theme('colors.muted.DEFAULT');
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.kc-footer .kc-small {
+  margin-top: 9px;
+  text-align: center;
+}
+
+.kc-small a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kc-panel {
+    animation: kc-rise 0.22s ease-out;
+  }
+
+  .kc-tip,
+  .kc-message,
+  .kc-card {
+    animation: kc-rise 0.2s ease-out;
+  }
+
+  .kc-launcher {
+    transition: transform 0.15s ease-out;
+  }
+
+  .kc-launcher:hover {
+    transform: translateY(-2px);
+  }
+
+  .kc-typing i {
+    animation: kc-blink 1.1s infinite;
+  }
+
+  .kc-typing i:nth-of-type(2) {
+    animation-delay: 0.15s;
+  }
+
+  .kc-typing i:nth-of-type(3) {
+    animation-delay: 0.3s;
+  }
+}
+
+@keyframes kc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes kc-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media print {
+  .kc-chat {
+    display: none;
+  }
+}
